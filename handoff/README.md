@@ -1,5 +1,7 @@
 # Nhận bàn giao dữ liệu A → B/C
 
+**B/C bắt đầu tại [hướng dẫn từng bước cho Kaggle và local](BC_START_HERE.md).**
+
 Release hiện tại: **alpr-data-v1**, train 5.000 / dev 500; test 500 chỉ A/D giữ.
 Đọc [biên bản thật](W1_A_to_B.md), [kết quả kiểm tra phía A](../reports/data-v1/local-verification.json)
 và [metadata dataset Kaggle](../manifests/data-v1/kaggle-datasets.json).
