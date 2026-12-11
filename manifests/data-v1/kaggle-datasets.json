@@ -1,1 +1,47 @@
-{"missing":["Prepared Kaggle test URL and pinned version","Owner invitation for champer011 to the private test dataset","Recipient-side access and sample-loading confirmation"],"prepared_datasets":{"test_private":{"archive_sha256":"a6449d449294dde87245e1d541ef8464516ac879e1ade6b44c8a81a113589b67","d_kaggle_username":"champer011","owner_kaggle_username":"minh3m25","readers":["A","D"],"sharing_status":"PENDING_OWNER_CREATION_AND_INVITATION","url":null,"version":null,"visibility":"private"},"train_dev":{"archive_sha256":"aeeb8be525bf3b2621f31092faf5c832dd14d6e16cef9c33caa28d6f5586a1dc","readers":["A","B","C"],"reference_basis":"URL and version supplied by the dataset owner; recipient permissions not independently verified","url":"https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1","version":"1","visibility":"private"}},"recipient":{"confirmed":false,"display_name":"Kh?i","github_username":null,"kaggle_username":null},"release_id":"alpr-data-v1","source_dataset":{"url":"https://www.kaggle.com/datasets/binh234/ccpd2019","version":"1"},"status":"TRAIN_DEV_PINNED_TEST_DATASET_AND_RECIPIENT_PENDING"}
+{
+  "missing": [
+    "Pinned version of the prepared Kaggle test dataset",
+    "Owner invitation for champer011 to the private test dataset",
+    "Recipient-side access and sample-loading confirmation"
+  ],
+  "prepared_datasets": {
+    "test_private": {
+      "archive_sha256": "a6449d449294dde87245e1d541ef8464516ac879e1ade6b44c8a81a113589b67",
+      "d_kaggle_username": "champer011",
+      "owner_kaggle_username": "minh3m25",
+      "readers": [
+        "A",
+        "D"
+      ],
+      "sharing_status": "CREATED_PRIVATE_INVITATION_UNCONFIRMED",
+      "url": "https://www.kaggle.com/datasets/minh3m25/alpr-test",
+      "version": null,
+      "visibility": "private",
+      "reference_basis": "Owner-provided screenshot shows dataset URL and Private visibility; version, uploaded contents and recipient permissions not independently verified"
+    },
+    "train_dev": {
+      "archive_sha256": "aeeb8be525bf3b2621f31092faf5c832dd14d6e16cef9c33caa28d6f5586a1dc",
+      "readers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "reference_basis": "URL and version supplied by the dataset owner; recipient permissions not independently verified",
+      "url": "https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1",
+      "version": "1",
+      "visibility": "private"
+    }
+  },
+  "recipient": {
+    "confirmed": false,
+    "display_name": "Khôi",
+    "github_username": null,
+    "kaggle_username": null
+  },
+  "release_id": "alpr-data-v1",
+  "source_dataset": {
+    "url": "https://www.kaggle.com/datasets/binh234/ccpd2019",
+    "version": "1"
+  },
+  "status": "TRAIN_DEV_PINNED_TEST_CREATED_VERSION_AND_RECIPIENT_PENDING"
+}

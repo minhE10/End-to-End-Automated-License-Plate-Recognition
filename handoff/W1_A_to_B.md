@@ -19,7 +19,8 @@ Người nhận kiểm hash, overlay bbox, load một batch và đối chiếu c
 Nguồn là mirror Kaggle đã pin hash; chưa chứng minh giống byte phân phối gốc.
 Chưa huấn luyện detector/CRNN. CER/E2E/mAP/latency mô hình: CHƯA ĐO.
 Dataset train/dev: https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1 — Version 1, theo chủ sở hữu.
-Known issues: Dataset test private cho D `champer011` chưa tạo/cấp quyền trong phiên này; Khôi chưa xác nhận quyền truy cập và chạy thử từ tài khoản của mình.
+Dataset test: https://www.kaggle.com/datasets/minh3m25/alpr-test — đã tạo, Private theo ảnh chụp của chủ sở hữu; version chưa xác nhận.
+Known issues: Còn chờ version test và xác nhận cấp quyền Can view cho D `champer011`; Khôi chưa xác nhận quyền truy cập và chạy thử từ tài khoản của mình.
 
 QA recovery: reconstructed from the user's confirmation and prior successful log. Original review input file/timestamps were lost. See [qa-recovery.json](../reports/data-v1/qa-recovery.json).
 

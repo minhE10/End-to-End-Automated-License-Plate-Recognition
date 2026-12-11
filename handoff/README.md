@@ -4,8 +4,9 @@ Release hiện tại: **alpr-data-v1**, train 5.000 / dev 500; test 500 chỉ A/
 Đọc [biên bản thật](W1_A_to_B.md), [kết quả kiểm tra phía A](../reports/data-v1/local-verification.json)
 và [metadata dataset Kaggle](../manifests/data-v1/kaggle-datasets.json).
 Dataset train/dev: [minh3m25/alpr-train-dev-v1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1),
-**Version 1** do chủ sở hữu cung cấp. Dataset test còn null; việc cấp quyền/chạy từ tài khoản người nhận
-vẫn cần người nhận thực hiện và xác nhận.
+**Version 1** do chủ sở hữu cung cấp. Dataset test đã tạo và đang Private:
+[minh3m25/alpr-test](https://www.kaggle.com/datasets/minh3m25/alpr-test).
+Version test, quyền truy cập và chạy thử từ tài khoản người nhận còn chờ xác nhận.
 
 ## B/C bắt đầu
 
@@ -32,10 +33,13 @@ vẫn cần người nhận thực hiện và xác nhận.
 
 ## Người D — test cuối
 
-Người A tạo Dataset private riêng từ **alpr-test-private.zip**, chủ sở hữu `minh3m25`,
-thêm người D là **`champer011`** với quyền Can view; không thêm B/C.
+Dataset test đã tạo tại [minh3m25/alpr-test](https://www.kaggle.com/datasets/minh3m25/alpr-test),
+chủ sở hữu `minh3m25`; ảnh chụp do chủ sở hữu gửi cho thấy trạng thái **Private**.
+Chưa xác nhận version và việc cấp quyền. Người A thêm người D là **`champer011`**
+với quyền Can view; không thêm B/C.
 Đối chiếu checksum ở [packages.json](../manifests/data-v1/packages.json).
-Chốt URL/version Dataset test trong metadata; không gắn test vào notebook B/C.
+URL đã ghi trong metadata; chốt version test sau khi chủ sở hữu cung cấp.
+Không gắn test vào notebook B/C. D xác nhận mở được dataset từ tài khoản của mình.
 D chỉ dùng test cho đánh giá mô hình sau khi freeze model/config.
 
 ## Kiểm tra lại ZIP ở phía A

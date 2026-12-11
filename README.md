@@ -18,7 +18,8 @@ kiểm và log trước sau khi mất session; đây không phải một lần k
 Xem [biên bản bàn giao A](handoff/W1_A_to_B.md) và [kiểm tra phía A](reports/data-v1/local-verification.json).
 G1 còn chờ người nhận kiểm quyền truy cập/nạp dữ liệu và xác nhận.
 Dataset train/dev đã chốt theo thông tin chủ sở hữu: [alpr-train-dev-v1, Version 1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1).
-Dataset test private riêng cho A/D còn chờ tạo và cấp quyền cho `champer011`.
+Dataset test riêng cho A/D đã tạo và đang Private: [minh3m25/alpr-test](https://www.kaggle.com/datasets/minh3m25/alpr-test).
+Còn chờ chốt version test và xác nhận cấp quyền Can view cho `champer011`.
 Notebook A đã thống nhất toàn bộ quy trình từ archive Kaggle đến hai gói bàn giao, có checkpoint,
 kiểm thử nhúng, QA100 và kiểm tra nghiệm thu; xem hướng dẫn Kaggle bên dưới.
 Chưa triển khai detector, CRNN, evaluator tích hợp, CLI inference hoặc demo.
