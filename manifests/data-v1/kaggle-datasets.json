@@ -1,7 +1,5 @@
 {
   "missing": [
-    "Pinned version of the prepared Kaggle test dataset",
-    "Owner invitation for champer011 to the private test dataset",
     "Recipient-side access and sample-loading confirmation"
   ],
   "prepared_datasets": {
@@ -13,11 +11,13 @@
         "A",
         "D"
       ],
-      "sharing_status": "CREATED_PRIVATE_INVITATION_UNCONFIRMED",
+      "sharing_status": "OWNER_CONFIRMED_GRANTED_RECIPIENT_ACCESS_UNVERIFIED",
       "url": "https://www.kaggle.com/datasets/minh3m25/alpr-test",
-      "version": null,
+      "version": "1",
       "visibility": "private",
-      "reference_basis": "Owner-provided screenshot shows dataset URL and Private visibility; version, uploaded contents and recipient permissions not independently verified"
+      "reference_basis": "Owner-provided screenshot shows URL and Private visibility; owner confirms Version 1 and Can administrate granted to champer011. Uploaded contents and recipient-side access not independently verified.",
+      "d_permission_owner_reported": "Can administrate",
+      "d_permission_recommended": "Can view"
     },
     "train_dev": {
       "archive_sha256": "aeeb8be525bf3b2621f31092faf5c832dd14d6e16cef9c33caa28d6f5586a1dc",
@@ -43,5 +43,5 @@
     "url": "https://www.kaggle.com/datasets/binh234/ccpd2019",
     "version": "1"
   },
-  "status": "TRAIN_DEV_PINNED_TEST_CREATED_VERSION_AND_RECIPIENT_PENDING"
+  "status": "PREPARED_DATASETS_PINNED_RECIPIENT_CONFIRMATION_PENDING"
 }
