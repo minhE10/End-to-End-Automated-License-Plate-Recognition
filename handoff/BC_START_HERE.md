@@ -8,9 +8,9 @@ gửi kết quả cho A, rồi triển khai phần việc. Có thể chạy Kagg
 | Nội dung | Link / phiên bản |
 | --- | --- |
 | Dữ liệu đã xử lý | [minh3m25/alpr-train-dev-v1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1), **Version 1** |
-| Notebook kiểm nhận chung | [BC_receive_data.ipynb](../notebooks/BC_receive_data.ipynb) |
-| Nhánh code bàn giao A | `feat/a-data-handoff` |
-| PR gửi kết quả kiểm nhận | [PR #1](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1) |
+| Notebook kiểm nhận chung | [BC_receive_data.ipynb trên main](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/blob/main/notebooks/BC_receive_data.ipynb) |
+| Nhánh code bắt đầu | `main` — phần A đã merge qua PR #1 |
+| Nơi gửi kết quả kiểm nhận | Bình luận tại [PR #1 đã merge](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1) |
 | Hợp đồng dữ liệu/API | [Data contract](../docs/plan/06-data-contract-and-handoffs.md), [Architecture/API](../docs/plan/08-architecture-and-interfaces.md) |
 
 Dataset này gồm **5.000 ảnh train và 500 ảnh dev**, đã có nhãn YOLO, GT crops và charset.
@@ -22,7 +22,7 @@ test do A/D giữ riêng. Version 1 ở đây là phiên bản dataset đã xử
 1. Đăng nhập tài khoản Kaggle của mình, mở link dataset và kiểm tra xem được dữ liệu.
    Nếu bị từ chối truy cập, gửi username Kaggle cho A kiểm tra quyền.
 2. Mở notebook ở link trên GitHub, bấm **Download raw file** để tải `.ipynb`.
-   Notebook hiện ở nhánh `feat/a-data-handoff`; nếu chưa merge PR thì không tìm trên `main`.
+   Lấy notebook từ nhánh **`main`** theo link ở mục 1; không cần chuyển sang nhánh cũ của A.
 3. Tạo notebook Kaggle mới → **File → Import Notebook** → tải file vừa nhận lên.
 4. Chọn **CPU**. Notebook kiểm nhận không cần GPU hoặc Internet.
 5. **Add Input** → thêm `minh3m25/alpr-train-dev-v1`; kiểm tra phiên bản đang gắn là **1**.
@@ -58,11 +58,19 @@ Tham khảo [Kaggle Notebook documentation](https://www.kaggle.com/docs/notebook
    ```powershell
    git clone https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition.git
    cd End-to-End-Automated-License-Plate-Recognition
-   git switch feat/a-data-handoff
+   git switch main
    ```
 
-   Nếu đã có repo, giữ lại thay đổi đang làm trước khi đổi nhánh; dùng `git fetch origin`
-   để lấy nhánh bàn giao. Không ghi đè công việc chưa commit.
+   Nếu đã có repo, commit hoặc stash thay đổi đang làm trước khi đổi nhánh, rồi cập nhật:
+
+   ```powershell
+   git fetch origin
+   git switch main
+   git pull --ff-only origin main
+   ```
+
+   Nếu Git báo không thể fast-forward, dừng và gửi lỗi cho A để xử lý lịch sử nhánh;
+   không dùng reset để ghi đè công việc. Ghi lại commit code dùng để kiểm nhận bằng `git rev-parse HEAD`.
 
 4. Từ root repo, chạy các lệnh PowerShell sau. Dùng tên môi trường khác nếu thư mục này đã tồn tại:
 
@@ -133,7 +141,7 @@ ocr_numpy_batch_shape của mỗi split: [8, 1, 32, 160]
 Notebook không huấn luyện model và không kiểm mọi byte ảnh trong dataset.
 A đã có kiểm tra toàn vẹn gói riêng; B/C vẫn cần thử batch bằng framework train của mình.
 
-Sau khi PASS, vào **Conversation** của [PR #1](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1),
+Sau khi PASS, vào **Conversation** của [PR #1 đã merge](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1),
 kéo file `recipient-smoke.json` vào ô bình luận, thêm nội dung dưới đây rồi bấm **Comment**:
 
 ```text
@@ -144,12 +152,15 @@ Train/dev: 5000/500; OCR NumPy batch: [8, 1, 32, 160].
 Đã đọc hướng dẫn và các giới hạn nguồn/QA recovery.
 Xác nhận nhận bàn giao dữ liệu để triển khai phần việc.
 Link notebook và version Kaggle: [...] / nếu local: Python, OS và ngày chạy.
+Commit code đã dùng (nếu checkout repo): [...].
 Đính kèm: recipient-smoke.json của tôi.
 ```
 
 GitHub hỗ trợ đính kèm JSON trong bình luận PR:
 [hướng dẫn đính kèm file](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
 Nếu không bình luận được, gửi file và nội dung xác nhận cho A qua kênh nhóm để A lưu bằng chứng.
+PR #1 đã merge code; phần bình luận vẫn là nơi tập hợp bằng chứng kiểm nhận.
+Merge PR không thay cho việc B/C tự kiểm dữ liệu và xác nhận nhận bàn giao.
 A cập nhật [biên bản kiểm nhận](BC_receipt.md) sau khi nhận bằng chứng; notebook không tự ký G1.
 
 ## 5. Người B — bắt đầu detector
@@ -190,8 +201,10 @@ Luồng inference nhận pixel ảnh → detector B → crop → OCR; không l�
 - Giữ nguyên split, sample ID, charset và code dữ liệu đã pin. Không chia lại train/dev hoặc lấy dev làm train.
 - Git giữ code, config, notebook đã xóa outputs nhạy cảm, log/metric nhỏ và biên bản.
   Dữ liệu ảnh, ZIP và checkpoint lưu ngoài Git; bàn giao bằng link/version kèm checksum.
-- B/C làm trên nhánh riêng của mình từ code bàn giao; gửi PR, không đẩy trực tiếp lên nhánh của A.
-  Chốt người phụ trách các file dùng chung trước khi sửa.
+- B/C tạo nhánh làm việc riêng từ `main` đã cập nhật: B dùng `feat/b-detector`,
+  C dùng `feat/c-ocr-pipeline` (hoặc nhánh riêng đã thống nhất với nhóm).
+  Nếu nhánh đã tồn tại, tiếp tục nhánh đó và đồng bộ với `main` thay vì tạo lại.
+  Gửi PR vào `main`; chốt người phụ trách các file dùng chung trước khi sửa.
 - Repo hiện có code dữ liệu A; detector, CRNN và pipeline còn là khung cần B/C triển khai.
   Không có lệnh train hoàn chỉnh sẵn trong notebook kiểm nhận.
 - QA100 được tái tạo theo xác nhận người kiểm và log trước khi mất session; không phải file nhập gốc
