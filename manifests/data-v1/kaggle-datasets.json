@@ -1,7 +1,5 @@
 {
-  "missing": [
-    "Recipient-side access and sample-loading confirmation"
-  ],
+  "missing": [],
   "prepared_datasets": {
     "test_private": {
       "archive_sha256": "a6449d449294dde87245e1d541ef8464516ac879e1ade6b44c8a81a113589b67",
@@ -36,12 +34,21 @@
     "confirmed": false,
     "display_name": "Khôi",
     "github_username": null,
-    "kaggle_username": null
+    "kaggle_username": null,
+    "confirmation_policy": {
+      "required_to_start": false,
+      "notebook_smoke_required": false,
+      "recipient_smoke_json_required": false,
+      "decision_by": "project lead",
+      "decision_date": "2026-12-11",
+      "basis": "Lead explicitly permits B/C to download or attach train/dev Version 1 and start using it without recipient JSON confirmation."
+    },
+    "evidence_status": "NOT_PROVIDED_NOT_REQUIRED_TO_START"
   },
   "release_id": "alpr-data-v1",
   "source_dataset": {
     "url": "https://www.kaggle.com/datasets/binh234/ccpd2019",
     "version": "1"
   },
-  "status": "PREPARED_DATASETS_PINNED_RECIPIENT_CONFIRMATION_PENDING"
+  "status": "READY_FOR_BC_USE_RECEIPT_OPTIONAL"
 }

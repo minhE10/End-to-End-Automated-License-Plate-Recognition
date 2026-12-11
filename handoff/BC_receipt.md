@@ -1,4 +1,8 @@
-# Xác nhận của người nhận — CHƯA XÁC NHẬN
+# Xác nhận của người nhận — TÙY CHỌN
+
+Theo quyết định của lead ngày 11/12/2026, B/C được sử dụng dataset train/dev Version 1 ngay,
+không bắt buộc gửi `recipient-smoke.json` hoặc điền file này. Mẫu dưới đây chỉ dùng nếu
+người nhận muốn lưu bằng chứng kiểm tra; chưa có xác nhận thực tế không đồng nghĩa dữ liệu bị chặn sử dụng.
 
 Đây là phần để người thực sự nhận dữ liệu điền. Người A hoặc trợ lý không ký thay người nhận.
 
@@ -19,5 +23,6 @@
 
 Chữ xác nhận / ngày / URL kết quả: **CHƯA CÓ**.
 
-Chỉ sau khi có bằng chứng trên, A cập nhật `RECIPIENT_CONFIRMED=True` và chạy lại nghiệm thu.
+Chỉ ghi `RECIPIENT_CONFIRMED=True` khi thực sự có xác nhận; không ghi PASS thay cho việc miễn thủ tục.
+Các báo cáo nghiệm thu cũ giữ nguyên trạng thái tại thời điểm tạo và không ngăn B/C bắt đầu công việc.
 Nếu cần kiểm batch huấn luyện YOLO/CRNN thực tế, người B/C bổ sung kiểm tra framework đó riêng.

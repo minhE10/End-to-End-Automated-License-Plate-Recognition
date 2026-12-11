@@ -1,23 +1,32 @@
 # Hướng dẫn B/C nhận dữ liệu và bắt đầu công việc
 
-A đã chia sẻ dataset train/dev cho B và C. Mỗi người dùng tài khoản của mình để kiểm nhận,
-gửi kết quả cho A, rồi triển khai phần việc. Có thể chạy Kaggle hoặc local.
+A đã chia sẻ dataset train/dev cho B và C. Theo quyết định của lead ngày 11/12/2026,
+B/C được tải hoặc gắn **Version 1 và bắt đầu sử dụng ngay** trên Kaggle hoặc local.
+Không bắt buộc chạy notebook kiểm nhận, gửi `recipient-smoke.json` hoặc ký xác nhận trước khi làm việc.
+
+**Luồng nhanh:** mở dataset → gắn Input trên Kaggle hoặc tải/giải nén trên local →
+B bắt đầu mục 5, C bắt đầu mục 6. Mục 2–4 chỉ dành cho người muốn chạy kiểm nhận bổ sung.
 
 ## 1. Các link cần dùng
 
 | Nội dung | Link / phiên bản |
 | --- | --- |
 | Dữ liệu đã xử lý | [minh3m25/alpr-train-dev-v1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1), **Version 1** |
-| Notebook kiểm nhận chung | [BC_receive_data.ipynb trên main](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/blob/main/notebooks/BC_receive_data.ipynb) |
+| Notebook kiểm nhận tùy chọn | [BC_receive_data.ipynb trên main](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/blob/main/notebooks/BC_receive_data.ipynb) |
 | Nhánh code bắt đầu | `main` — phần A đã merge qua PR #1 |
-| Nơi gửi kết quả kiểm nhận | Bình luận tại [PR #1 đã merge](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1) |
+| Nơi gửi lỗi hoặc kết quả tùy chọn | Bình luận tại [PR #1 đã merge](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1) hoặc kênh nhóm |
 | Hợp đồng dữ liệu/API | [Data contract](../docs/plan/06-data-contract-and-handoffs.md), [Architecture/API](../docs/plan/08-architecture-and-interfaces.md) |
 
 Dataset này gồm **5.000 ảnh train và 500 ảnh dev**, đã có nhãn YOLO, GT crops và charset.
 B/C không cần tải CCPD2019 gốc hoặc chạy lại notebook của A. Chỉ gắn/tải bộ train/dev;
 test do A/D giữ riêng. Version 1 ở đây là phiên bản dataset đã xử lý.
 
-## 2. Kiểm nhận trên Kaggle
+Để dùng ngay trên Kaggle: tạo notebook train của mình, chọn **Add Input** và gắn dataset trên,
+Version 1. Trên local: tải Version 1 và giải nén đến khi thấy bundle root có
+`bundle-metadata.json`, `annotations/`, `images/`, `labels/`, `consumer-code/`.
+Giữ nguyên cây thư mục; đọc đường dẫn crop từ JSONL. Tự cài framework train phù hợp cho phần B/C.
+
+## 2. Kiểm nhận trên Kaggle — tùy chọn
 
 1. Đăng nhập tài khoản Kaggle của mình, mở link dataset và kiểm tra xem được dữ liệu.
    Nếu bị từ chối truy cập, gửi username Kaggle cho A kiểm tra quyền.
@@ -44,7 +53,7 @@ test do A/D giữ riêng. Version 1 ở đây là phiên bản dataset đã xử
 Save & Run All chạy lại notebook từ đầu trong session sạch và lưu output của phiên bản.
 Tham khảo [Kaggle Notebook documentation](https://www.kaggle.com/docs/notebooks).
 
-## 3. Kiểm nhận trên local — lựa chọn thay cho mục 2
+## 3. Kiểm nhận trên local — tùy chọn, thay cho mục 2
 
 ### 3.1. Chuẩn bị dữ liệu và môi trường
 
@@ -121,12 +130,12 @@ Ví dụ dữ liệu đã giải nén nằm dưới `D:/ALPR/train-dev-v1`. Thay
 4. Restart kernel, chạy tất cả cell từ đầu. Giữ nguyên các kiểm tra hash, số lượng,
    split, charset và code snapshot. Không cài module `alpr` bất kỳ từ PyPI;
    notebook tự import code đã pin trong bundle.
-5. Lưu notebook và giữ file `D:/ALPR/receipt/recipient-smoke.json` để gửi A.
-   Chạy local không cần link notebook Kaggle; ghi rõ môi trường local khi xác nhận.
+5. Lưu notebook và giữ file `D:/ALPR/receipt/recipient-smoke.json` nếu muốn lưu bằng chứng hoặc gửi A.
+   Chạy local không cần link notebook Kaggle; ghi rõ môi trường local nếu gửi kết quả.
 
-## 4. Nhận biết kết quả đạt và gửi lại A
+## 4. Nhận biết kết quả và gửi lại A — tùy chọn
 
-Mỗi người B/C chạy riêng và gửi một kết quả của chính mình. Notebook in JSON có:
+Nếu chọn kiểm nhận, mỗi người chạy bằng tên/tài khoản của mình. Khi đạt, notebook in JSON có:
 
 ```text
 status: PASS
@@ -141,7 +150,7 @@ ocr_numpy_batch_shape của mỗi split: [8, 1, 32, 160]
 Notebook không huấn luyện model và không kiểm mọi byte ảnh trong dataset.
 A đã có kiểm tra toàn vẹn gói riêng; B/C vẫn cần thử batch bằng framework train của mình.
 
-Sau khi PASS, vào **Conversation** của [PR #1 đã merge](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1),
+Nếu muốn gửi bằng chứng sau khi PASS, vào **Conversation** của [PR #1 đã merge](https://github.com/minhE10/End-to-End-Automated-License-Plate-Recognition/pull/1),
 kéo file `recipient-smoke.json` vào ô bình luận, thêm nội dung dưới đây rồi bấm **Comment**:
 
 ```text
@@ -159,9 +168,9 @@ Commit code đã dùng (nếu checkout repo): [...].
 GitHub hỗ trợ đính kèm JSON trong bình luận PR:
 [hướng dẫn đính kèm file](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
 Nếu không bình luận được, gửi file và nội dung xác nhận cho A qua kênh nhóm để A lưu bằng chứng.
-PR #1 đã merge code; phần bình luận vẫn là nơi tập hợp bằng chứng kiểm nhận.
-Merge PR không thay cho việc B/C tự kiểm dữ liệu và xác nhận nhận bàn giao.
-A cập nhật [biên bản kiểm nhận](BC_receipt.md) sau khi nhận bằng chứng; notebook không tự ký G1.
+PR #1 đã merge code; phần bình luận vẫn dùng được để gửi lỗi hoặc bằng chứng tùy chọn.
+Lead đã bỏ yêu cầu xác nhận người nhận để bắt đầu train. Không gửi JSON không cản trở B/C sử dụng dữ liệu.
+Nếu có kết quả kiểm nhận thực tế, A có thể lưu trong [biên bản tùy chọn](BC_receipt.md).
 
 ## 5. Người B — bắt đầu detector
 
@@ -223,4 +232,5 @@ Luồng inference nhận pixel ảnh → detector B → crop → OCR; không l�
 | Mất file sau Stop Session | Kaggle: mở output của version đã lưu thành công; nếu chưa lưu thì chạy lại notebook kiểm nhận |
 
 Khi báo lỗi, gửi: tên/vai trò, Kaggle hay local, dataset/version, đường dẫn bundle,
-cell lỗi và toàn bộ traceback. Hoàn thành kiểm nhận trước, rồi mới train dài.
+cell lỗi và toàn bộ traceback. Khi chuẩn bị train, nên thử nạp một batch và xem vài ảnh/nhãn
+để phát hiện sai đường dẫn hoặc sai cấu hình; không cần gửi JSON hay chờ A duyệt để bắt đầu.
