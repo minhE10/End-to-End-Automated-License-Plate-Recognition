@@ -16,7 +16,8 @@ charset/preprocessing, metric nền tảng, CLI audit/prepare và notebook Kaggl
 17.510 artifact khớp checksum và sample loading đạt. QA100 được tái tạo từ xác nhận của người
 kiểm và log trước sau khi mất session; đây không phải một lần kiểm trực quan mới.
 Xem [biên bản bàn giao A](handoff/W1_A_to_B.md) và [kiểm tra phía A](reports/data-v1/local-verification.json).
-G1 còn chờ người nhận kiểm quyền truy cập/nạp dữ liệu và xác nhận.
+Lead đã bỏ thủ tục xác nhận người nhận ngày 11/12/2026: B/C có thể dùng train/dev Version 1 ngay;
+notebook kiểm nhận và `recipient-smoke.json` là tùy chọn. Báo cáo nghiệm thu cũ giữ nguyên bằng chứng tại thời điểm tạo.
 Dataset train/dev đã chốt theo thông tin chủ sở hữu: [alpr-train-dev-v1, Version 1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1).
 Dataset test riêng cho A/D: [minh3m25/alpr-test, Version 1](https://www.kaggle.com/datasets/minh3m25/alpr-test), đang Private.
 Chủ sở hữu xác nhận đã cấp Can administrate cho `champer011`; khuyến nghị đổi thành Can view.
@@ -31,9 +32,9 @@ Xem [hướng dẫn A trên Kaggle](docs/plan/A-kaggle-quickstart.md) để ki�
 
 ## Đọc và giao việc
 
-**B/C bắt đầu tại [hướng dẫn nhận dữ liệu](handoff/README.md).** Import
-[BC_receive_data.ipynb](notebooks/BC_receive_data.ipynb) lên Kaggle, gắn Dataset train/dev riêng,
-điền tên/URL/version và chạy kiểm nhận. Dataset links được chốt tại
+**B/C bắt đầu tại [hướng dẫn nhận dữ liệu](handoff/BC_START_HERE.md).** Gắn Dataset train/dev Version 1
+trên Kaggle hoặc tải/giải nén trên local để bắt đầu làm việc.
+[BC_receive_data.ipynb](notebooks/BC_receive_data.ipynb) là công cụ kiểm nhận tùy chọn. Dataset links được chốt tại
 [kaggle-datasets.json](manifests/data-v1/kaggle-datasets.json); giá trị null nghĩa là chưa được cung cấp.
 
 1. [Mục lục kế hoạch](docs/plan/README.md) và [tổng quan](docs/plan/00-project-overview.md).

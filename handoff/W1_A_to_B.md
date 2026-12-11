@@ -1,5 +1,10 @@
 # A → B: biên bản dữ liệu
 
+**Cập nhật quy trình ngày 11/12/2026:** lead cho phép B/C sử dụng train/dev Version 1 ngay,
+miễn yêu cầu gửi `recipient-smoke.json` hoặc ký xác nhận trước khi bắt đầu.
+Các trạng thái G1/xác nhận dưới đây là bản ghi nghiệm thu trước quyết định này, không phải điều kiện chặn sử dụng.
+Không thay đổi kết quả kiểm tra kỹ thuật hoặc ghi nhận thay người nhận.
+
 - G1: CHƯA ĐẠT
 - Sẵn sàng người nhận chạy smoke: True
 - Người nhận: Khôi

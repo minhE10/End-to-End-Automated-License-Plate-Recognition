@@ -12,12 +12,14 @@ Chủ sở hữu đã xác nhận cấp quyền cho D; truy cập và chạy th�
 
 ## B/C bắt đầu
 
-1. Người A cấp quyền **Can view** trên Dataset train/dev private. B/C cùng pin một version.
-2. Import [BC_receive_data.ipynb](../notebooks/BC_receive_data.ipynb) vào Kaggle; chọn CPU.
-3. Gắn Dataset **train/dev đã xử lý**, điền tên thật của người chạy, URL và version.
-4. Chạy notebook; kiểm split/charset/code snapshot, đọc ảnh/YOLO và batch NumPy OCR.
-5. Khi PASS, gửi `recipient-smoke.json` vào PR và điền [xác nhận người nhận](BC_receipt.md).
-   Notebook không tự ký G1 và chưa chạy YOLO/CRNN training batch.
+1. A đã chia sẻ Dataset train/dev; B/C dùng đúng **Version 1**.
+2. Kaggle: gắn dataset làm Input trong notebook train. Local: tải và giải nén, giữ nguyên cấu trúc.
+3. B dùng ảnh/nhãn YOLO; C dùng GT crops/charset/preprocessing theo hướng dẫn bên dưới.
+4. B/C có thể bắt đầu sử dụng ngay. Theo quyết định của lead ngày 11/12/2026,
+   không cần gửi `recipient-smoke.json`, ký biên bản hay chờ xác nhận trước khi làm việc.
+
+[Notebook kiểm nhận](../notebooks/BC_receive_data.ipynb) và [biên bản](BC_receipt.md)
+được giữ như công cụ tùy chọn. Nên thử nạp một batch trong bước chuẩn bị train của mỗi người.
 
 ## Người B — detector
 
