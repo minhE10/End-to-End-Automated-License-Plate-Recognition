@@ -10,11 +10,31 @@ Hai metric chính là **CER micro** và **End-to-End Accuracy trên toàn bộ �
 ## Trạng thái thực tế
 
 Đã tạo bộ kế hoạch tiếng Việt, schema, config/template, Protocol Python và công cụ kiểm tra/xuất PDF.
-Chưa triển khai parser, detector, CRNN, evaluator, CLI inference hoặc demo.
-Chưa tải CCPD/checkpoint, chưa huấn luyện, chưa có kết quả mô hình; tất cả số đo là **CHƯA ĐO / null**.
-Thư mục triển khai có README chỉ mô tả đầu ra dự kiến; chưa phải module ALPR chạy được.
+Đã triển khai công cụ phần A: parser CCPD, dedup/group split, xuất nhãn YOLO/GT crops,
+charset/preprocessing, metric nền tảng, CLI audit/prepare và notebook Kaggle tự chứa code.
+Đã kiểm tra các ZIP dữ liệu thật được tạo trên Kaggle: 5.000 train, 500 dev, 500 test;
+17.510 artifact khớp checksum và sample loading đạt. QA100 được tái tạo từ xác nhận của người
+kiểm và log trước sau khi mất session; đây không phải một lần kiểm trực quan mới.
+Xem [biên bản bàn giao A](handoff/W1_A_to_B.md) và [kiểm tra phía A](reports/data-v1/local-verification.json).
+G1 còn chờ người nhận kiểm quyền truy cập/nạp dữ liệu và xác nhận.
+Dataset train/dev đã chốt theo thông tin chủ sở hữu: [alpr-train-dev-v1, Version 1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1).
+Dataset test riêng cho A/D: [minh3m25/alpr-test, Version 1](https://www.kaggle.com/datasets/minh3m25/alpr-test), đang Private.
+Chủ sở hữu xác nhận đã cấp Can administrate cho `champer011`; khuyến nghị đổi thành Can view.
+Còn chờ người nhận xác nhận truy cập và chạy thử từ tài khoản của mình.
+Notebook A đã thống nhất toàn bộ quy trình từ archive Kaggle đến hai gói bàn giao, có checkpoint,
+kiểm thử nhúng, QA100 và kiểm tra nghiệm thu; xem hướng dẫn Kaggle bên dưới.
+Chưa triển khai detector, CRNN, evaluator tích hợp, CLI inference hoặc demo.
+Dataset và ZIP được giữ ngoài Git. Chưa huấn luyện, chưa có kết quả mô hình;
+CER/E2E/mAP/latency vẫn **CHƯA ĐO / null**.
+Các module detection/recognition/pipeline/demo vẫn là khung dự kiến.
+Xem [hướng dẫn A trên Kaggle](docs/plan/A-kaggle-quickstart.md) để kiểm nguồn và chuẩn bị dữ liệu.
 
 ## Đọc và giao việc
+
+**B/C bắt đầu tại [hướng dẫn nhận dữ liệu](handoff/README.md).** Import
+[BC_receive_data.ipynb](notebooks/BC_receive_data.ipynb) lên Kaggle, gắn Dataset train/dev riêng,
+điền tên/URL/version và chạy kiểm nhận. Dataset links được chốt tại
+[kaggle-datasets.json](manifests/data-v1/kaggle-datasets.json); giá trị null nghĩa là chưa được cung cấp.
 
 1. [Mục lục kế hoạch](docs/plan/README.md) và [tổng quan](docs/plan/00-project-overview.md).
 2. [Gate G1–G4](docs/plan/05-weekly-goals-and-benchmarks.md): benchmark là cam kết nghiệm thu;
@@ -44,25 +64,26 @@ Môi trường huấn luyện dự kiến dùng Python 3.11 riêng; chưa xác m
 
 ```powershell
 python -m pip install -r requirements-docs.txt
-python scripts/validate_plan.py
-python docs/plan/build_plan.py --check
-python docs/plan/build_plan.py
+python -X utf8 scripts/validate_plan.py
+python -X utf8 docs/plan/build_plan.py --check
+python -X utf8 docs/plan/build_plan.py
 ```
 
 Lệnh cuối tạo PDF thật khi có ReportLab và font Unicode; xem [hướng dẫn tái lập](docs/plan/10-reproduction-and-status.md).
-Các lệnh `python -m alpr.cli ...` trong kế hoạch **chỉ là giao diện dự kiến, chưa chạy được**.
+CLI hiện có `audit-source` và `prepare-data` theo hướng dẫn A; các lệnh train/evaluate/predict/verify-gate
+trong kế hoạch vẫn là giao diện dự kiến. `prepare-data` hiện dùng cờ trực tiếp, chưa hỗ trợ `--config`.
 
 ## Cấu trúc
 
 ```text
 docs/plan/       kế hoạch, gate, hợp đồng, config và template
-src/alpr/       Protocol + vùng data/detection/recognition/pipeline/evaluation dự kiến
+src/alpr/       phần A đã có code; detection/recognition/pipeline còn dự kiến
 configs/        chỉ dẫn cấu hình runtime; mẫu chuẩn ở docs/plan/config/
 scripts/        validator bộ kế hoạch đã triển khai
-tests/          đặc tả ca kiểm thử cần triển khai
+tests/          kiểm thử code phần A, phục hồi QA và công cụ kiểm nhận
 data/           raw, processed, splits, crops; chưa có dữ liệu
 evaluation/     nhãn/evaluator tách khỏi runtime
-manifests/      manifest thật sẽ được tạo sau; hiện chỉ README
+manifests/      metadata release data-v1 và checksum thật; link dataset nhóm chờ cập nhật
 handoff/        biên bản bàn giao thật theo tuần
 reports/        QA, báo cáo và PDF kế hoạch
 demo/           ứng dụng ảnh đơn/batch dự kiến

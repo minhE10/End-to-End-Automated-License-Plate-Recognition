@@ -1,6 +1,7 @@
 # Đặc tả kiểm thử ALPR cần triển khai
 
-Hiện **chưa có test/model ALPR thực thi**. `scripts/validate_plan.py` kiểm tài liệu, không chứng nhận các ca dưới đã pass.
+Đã có synthetic tests phần A tại `tests/test_data_a.py`; chưa nghiệm thu dữ liệu thật hoặc model.
+`scripts/validate_plan.py` kiểm tài liệu, không chứng nhận các ca dưới đã pass.
 Fixtures synthetic hoặc train/dev; không lấy test images làm regression tuning. Khi triển khai, pytest hoặc unittest đều được.
 
 | Nhóm | Chủ sở hữu | Ca có ý nghĩa / expected behavior |

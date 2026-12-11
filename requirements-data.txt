@@ -1,0 +1,4 @@
+# CPU data preparation only. No torch/CUDA required.
+numpy>=1.26,<3
+Pillow>=10.4,<13
+jsonschema>=4.23,<5

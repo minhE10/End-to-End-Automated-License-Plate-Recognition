@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_PENDING_ACCEPTANCE",
+  "G1": "CHƯA ĐẠT",
+  "counts": {
+    "train": 5000,
+    "dev": 500,
+    "test": 500
+  },
+  "source_pool_N": 10000,
+  "quarantine_N": 1,
+  "quarantine_reasons": {
+    "corners_bounds": 1
+  },
+  "duplicate_aliases_N": 0,
+  "minimum_counts_pass": true,
+  "leakage_pass": true,
+  "schema_validation": "PASS",
+  "pending": [
+    "source provenance and upstream identity confirmation",
+    "independent QA100 incl. parser-error fixtures",
+    "recipient offline smoke and sign-off"
+  ],
+  "train_dev_bundle": "train-dev",
+  "test_bundle": "test-private",
+  "sharing": "Keep test-private and preparation evidence separate; B/C attach train-dev only."
+}
