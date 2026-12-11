@@ -22,6 +22,10 @@ không ghi PDF rỗng. Có thể dùng `--output` để chọn đường dẫn.
 
 ## Giao diện lệnh tương lai — CHƯA TRIỂN KHAI
 
+Cập nhật 10/12/2026: phần A có CLI `audit-source` và `prepare-data` dùng cờ trực tiếp,
+theo [quickstart Kaggle](A-kaggle-quickstart.md). Các lệnh `--config` và lệnh model trong bảng dưới
+vẫn là đề xuất; không suy ra chúng đã được triển khai.
+
 Không copy chạy các lệnh dưới ở skeleton này. Tên CLI là đề xuất, chủ sở hữu có thể đổi
 nhưng phải cập nhật command registry/biên bản và giữ input/output tương đương.
 
@@ -43,7 +47,7 @@ Future train commands chỉ dùng train/dev; test evaluate chỉ sau C freeze v�
 Future config `configs/frozen.yaml` và runtime data/model path chưa tồn tại vì chưa có run thật.
 Copy config example sau pilot, điền hash đã đo; không dùng null template làm release thực thi.
 Mỗi verify-gate phải có dispatch cho mọi benchmark ID trong JSON hoặc cung cấp lệnh thay thế đã chạy thật.
-`PYTHONPATH=src` hoặc editable install dùng cho triển khai sau; hiện chưa có alpr.cli.
+`PYTHONPATH=src` hoặc editable install dùng cho phần A hiện có; `alpr.cli` hiện chỉ có audit/prepare.
 
 ## Bảng trạng thái ban đầu
 
@@ -52,7 +56,7 @@ Mỗi verify-gate phải có dispatch cho mọi benchmark ID trong JSON hoặc c
 | Kế hoạch/schema/config/templates | ĐÃ TẠO | Các file trong docs/plan |
 | Protocol Python | ĐÃ TẠO, chỉ interface | src/alpr/interfaces.py |
 | Validator/PDF builder | ĐÃ TRIỂN KHAI | scripts/validate_plan.py; docs/plan/build_plan.py |
-| Parser/split/crop/charset dataset release | CHƯA TRIỂN KHAI | Không có artifact thật |
+| Parser/split/crop/charset tools | ĐÃ TRIỂN KHAI, synthetic tests | tests/test_data_a.py; chưa có dataset release nghiệm thu |
 | YOLO detector/CRNN/training | CHƯA TRIỂN KHAI | Checkpoint null |
 | Pipeline/evaluator/demo | CHƯA TRIỂN KHAI | Không có prediction hay report mô hình |
 | CER/E2E/P-R/mAP/latency | CHƯA ĐO | Template null |

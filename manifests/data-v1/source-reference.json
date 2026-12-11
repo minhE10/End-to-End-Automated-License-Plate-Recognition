@@ -1,0 +1,20 @@
+{
+  "source_reference": "https://www.kaggle.com/datasets/binh234/ccpd2019",
+  "source_version": "1",
+  "pool_inventory_sha256": "c319794e1742ff4b34dd2b4f44998874d80d634fa1854e2fbfb0f0857eb08468",
+  "original_archive_identity": "NOT_VERIFIED",
+  "created_at": "2026-12-10T05:03:13.275436+00:00",
+  "measured_source_metadata": {
+    "archive_sha256": "e4fd23c9f289c9e5404d9b25da6b2453714150c71b8804c7e96b9d94debcb44e",
+    "pool_inventory_sha256": "7d3842dbc268208e03fede6d3cf99da7ec35b5581533ec060bb07a59e6d49ef8",
+    "pool_sampling_version": "base-bottom-k-sha256-seed42-v1",
+    "upstream_commit": "02aaea15137c4d2fe662e57d257c6822356e9304",
+    "producer_snapshot": "30ca9f5a5ddd",
+    "environment": {
+      "python": "3.13.18",
+      "numpy": "2.1.3",
+      "Pillow": "13.0.0",
+      "jsonschema": "4.26.0"
+    }
+  }
+}

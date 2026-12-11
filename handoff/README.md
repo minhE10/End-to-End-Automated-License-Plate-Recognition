@@ -1,3 +1,56 @@
-# Trạng thái thư mục
+# Nhận bàn giao dữ liệu A → B/C
 
-Biên bản thật W1_A_to_B, W2_B_to_C, W3_C_to_D do từng chủ sở hữu viết sau nghiệm thu.
+Release hiện tại: **alpr-data-v1**, train 5.000 / dev 500; test 500 chỉ A/D giữ.
+Đọc [biên bản thật](W1_A_to_B.md), [kết quả kiểm tra phía A](../reports/data-v1/local-verification.json)
+và [metadata dataset Kaggle](../manifests/data-v1/kaggle-datasets.json).
+Dataset train/dev: [minh3m25/alpr-train-dev-v1](https://www.kaggle.com/datasets/minh3m25/alpr-train-dev-v1),
+**Version 1** do chủ sở hữu cung cấp. Dataset test còn null; việc cấp quyền/chạy từ tài khoản người nhận
+vẫn cần người nhận thực hiện và xác nhận.
+
+## B/C bắt đầu
+
+1. Người A cấp quyền **Can view** trên Dataset train/dev private. B/C cùng pin một version.
+2. Import [BC_receive_data.ipynb](../notebooks/BC_receive_data.ipynb) vào Kaggle; chọn CPU.
+3. Gắn Dataset **train/dev đã xử lý**, điền tên thật của người chạy, URL và version.
+4. Chạy notebook; kiểm split/charset/code snapshot, đọc ảnh/YOLO và batch NumPy OCR.
+5. Khi PASS, gửi `recipient-smoke.json` vào PR và điền [xác nhận người nhận](BC_receipt.md).
+   Notebook không tự ký G1 và chưa chạy YOLO/CRNN training batch.
+
+## Người B — detector
+
+- Dùng `images/train`, `images/dev`, `labels/train`, `labels/dev`, một class `plate`.
+- Tạo `data.yaml` theo đường dẫn mount thực tế; train/val giữ nguyên split A.
+- Kiểm overlay nhãn trước khi train. Không tạo lại split hoặc đổi ID ảnh.
+- Kết thúc phần B: checkpoint/hash, config/env, metric dev và predicted dev crops cho C.
+
+## Người C — OCR và pipeline
+
+- Đọc `annotations/train-crops.jsonl`, `annotations/dev-crops.jsonl`; đường dẫn crop tương đối bundle.
+- Dùng `charset.json` và `consumer-code/src/alpr/data/preprocessing.py` đã chốt.
+- Crop RGB → grayscale/resize/pad/normalize → float32 `[1,32,160]`.
+- Không thay charset hoặc CTC blank index; nhận predicted dev crops từ B để đánh giá pipeline.
+
+## Người D — test cuối
+
+Người A tạo Dataset private riêng từ **alpr-test-private.zip**, chủ sở hữu `minh3m25`,
+thêm người D là **`champer011`** với quyền Can view; không thêm B/C.
+Đối chiếu checksum ở [packages.json](../manifests/data-v1/packages.json).
+Chốt URL/version Dataset test trong metadata; không gắn test vào notebook B/C.
+D chỉ dùng test cho đánh giá mô hình sau khi freeze model/config.
+
+## Kiểm tra lại ZIP ở phía A
+
+Sau khi cài `requirements-data.txt`, chạy từ root repo:
+
+```powershell
+python scripts/verify_handoff_packages.py --train-zip <train.zip> --test-zip <test.zip> --evidence-zip <evidence.zip> --output reports/data-v1/local-verification.json
+```
+
+Lệnh đọc ZIP trực tiếp, kiểm mọi artifact trong inventory, split và nạp 10 mẫu train +10 dev.
+Không cần giải nén ảnh test vào repo. Kết quả phía A không thay bằng chứng tài khoản người nhận.
+
+## Lưu và chia sẻ
+
+GitHub giữ code, notebook đã xóa outputs và metadata nhỏ. Kaggle giữ dữ liệu private.
+Notebook xử lý/khôi phục A và gói evidence đầy đủ vẫn private vì môi trường A chứa test gold.
+W2_B_to_C và W3_C_to_D sẽ được tạo sau khi các phần tương ứng có artifact thật.

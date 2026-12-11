@@ -5,9 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "two-stage-alpr"
 version = "0.1.0"
-description = "Planning skeleton for YOLO and CRNN-CTC license plate recognition"
+description = "Two-stage ALPR with CCPD data preparation and planned YOLO/CRNN models"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+data = ["numpy>=1.26,<3", "Pillow>=10.4,<13", "jsonschema>=4.23,<5"]
+test = ["pytest>=8,<10"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

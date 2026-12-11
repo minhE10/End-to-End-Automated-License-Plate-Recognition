@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "notebook": "notebooks/BC_receive_data.ipynb",
+  "notebook_sha256": "c6acdd8fee8a070f9ea36bf43d66d191e5f849f8b2477a6a3a305ad50673f9a9",
+  "execution_scope": "A-side isolated execution on 16 real train/dev samples copied from the verified ZIP; not access testing in the recipient Kaggle account.",
+  "sample_loading": {
+    "train": {
+      "N": 5000,
+      "sampled_images": 8,
+      "ocr_numpy_batch_shape": [
+        8,
+        1,
+        32,
+        160
+      ]
+    },
+    "dev": {
+      "N": 500,
+      "sampled_images": 8,
+      "ocr_numpy_batch_shape": [
+        8,
+        1,
+        32,
+        160
+      ]
+    }
+  },
+  "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b",
+  "charset_sha256": "f77e2ec87e92a0fa1b13495ae7c2b3ad5267387431c981c1110932e2bcb8c87d",
+  "recipient_confirmed": false,
+  "configuration_note": "Dataset URL/version defaults were filled from the owner after this A-side run; check cell unchanged."
+}
