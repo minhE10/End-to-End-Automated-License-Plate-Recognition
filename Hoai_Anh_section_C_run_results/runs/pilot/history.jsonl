@@ -1,0 +1,2 @@
+{"N": 200, "edits": 1400, "gt_characters": 1400, "exact": 0, "cer_micro": 1.0, "exact_accuracy": 0.0, "evaluation_error": null, "epoch": 1, "train_loss": 8.937851133346557}
+{"N": 200, "edits": 1400, "gt_characters": 1400, "exact": 0, "cer_micro": 1.0, "exact_accuracy": 0.0, "evaluation_error": null, "epoch": 2, "train_loss": 3.5158917217254637}

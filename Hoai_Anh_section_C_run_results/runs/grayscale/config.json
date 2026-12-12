@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "batch_norm": true,
+  "ctc_init": true,
+  "pilot": false,
+  "variant": "grayscale",
+  "batch_size": 64,
+  "epochs": 40,
+  "patience": 5,
+  "lr": 0.001,
+  "torch": "2.7.1+cu118",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

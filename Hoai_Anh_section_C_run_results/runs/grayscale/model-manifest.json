@@ -1,0 +1,26 @@
+{
+  "status": "OCR_ONLY_SELECTED_ON_GT_DEV",
+  "dataset": "minh3m25/alpr-train-dev-v1/versions/1",
+  "model": "crnn-small-v1",
+  "epoch": 17,
+  "checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+  "config_sha256": "f3ecbe930d64ecfcd4bae4f9b27cb7c41716516018ea8cae7fd0f504fedf9790",
+  "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b",
+  "charset_file_sha256": "f77e2ec87e92a0fa1b13495ae7c2b3ad5267387431c981c1110932e2bcb8c87d",
+  "tokens_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+  "dev_reload_metrics": {
+    "N": 500,
+    "edits": 94,
+    "gt_characters": 3500,
+    "exact": 438,
+    "cer_micro": 0.026857142857142857,
+    "exact_accuracy": 0.876,
+    "evaluation_error": null
+  },
+  "python": "3.12.6",
+  "torch": "2.7.1+cu118",
+  "numpy": "2.3.4",
+  "pillow": "12.3.0",
+  "cuda": "11.8",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}
