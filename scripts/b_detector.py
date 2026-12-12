@@ -40,7 +40,10 @@ def cmd_make_yaml(args) -> None:
 
 
 def cmd_train(args) -> None:
-    from ultralytics import YOLO
+    from ultralytics import YOLO, settings
+    # Kaggle có sẵn wandb/ray/...; callback tích hợp của Ultralytics 8.3.0 không tương thích và làm train lỗi.
+    settings.update({k: False for k in ('wandb', 'raytune', 'clearml', 'comet', 'dvc',
+                                        'mlflow', 'neptune', 'tensorboard', 'hub')})
     model = YOLO(args.weights)  # COCO-pretrained init only (source/license recorded in manifest)
     model.train(data=args.data, imgsz=640, epochs=args.epochs, batch=args.batch, patience=5, seed=42,
                 deterministic=True, fliplr=0.0, flipud=0.0, project=args.project, name=args.name,

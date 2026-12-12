@@ -1,0 +1,15 @@
+{
+  "contract_version": "alpr-contract-v1",
+  "manifest_version": "alpr-manifest-v1",
+  "status": "READY",
+  "model_kind": "detector",
+  "architecture": "yolov8n",
+  "framework_version": "8.3.0",
+  "checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "checkpoint_size_bytes": 5600566,
+  "pretrained_init": "yolov8n.pt",
+  "seed": 42,
+  "imgsz": 640,
+  "runtime_conf": 0.25,
+  "nms_iou": 0.5
+}
