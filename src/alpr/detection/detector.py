@@ -2,12 +2,15 @@
 
 Ultralytics performs letterbox(640) and maps boxes back to the original image,
 so returned coordinates are already in original-image pixels.
+
+The checkpoint is verified (SHA256 + task + single class `plate`) BEFORE it is used; a wrong
+checkpoint is rejected instead of silently labelling every class as plate.
 """
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
 
@@ -18,6 +21,12 @@ CANDIDATE_CONF = 0.001   # detect() returns all candidates >= this; orchestrator
 RUNTIME_CONF = 0.25
 NMS_IOU = 0.50
 MAX_DET = 100
+EXPECTED_TASK = 'detect'
+EXPECTED_NAMES = {0: 'plate'}
+
+
+class CheckpointError(ValueError):
+    """Checkpoint is missing, has a wrong hash, or is not the single-class plate detector."""
 
 
 def file_sha256(path: str | Path) -> str:
@@ -39,16 +48,40 @@ def select_top1(dets: Sequence[Mapping[str, Any]], conf: float = RUNTIME_CONF) -
     return sort_detections(list(kept))[0] if kept else None
 
 
-class YoloDetector:
-    """Implements alpr.interfaces.Detector."""
+def _default_loader(path: str) -> Any:
+    from ultralytics import YOLO  # lazy: heavy dependency, only needed at inference
+    return YOLO(path)
 
-    def __init__(self, checkpoint: str | Path, device: str | int | None = None, imgsz: int = 640):
-        from ultralytics import YOLO  # lazy: heavy dependency, only needed at inference
+
+def check_model_head(model: Any) -> None:
+    """Reject anything that is not a single-class `plate` detection model."""
+    task = getattr(model, 'task', None)
+    if task != EXPECTED_TASK:
+        raise CheckpointError(f'expected task {EXPECTED_TASK!r}, got {task!r}')
+    names = getattr(model, 'names', None)
+    if isinstance(names, (list, tuple)):
+        names = dict(enumerate(names))
+    if not isinstance(names, Mapping) or {int(k): v for k, v in names.items()} != EXPECTED_NAMES:
+        raise CheckpointError(f'expected classes {EXPECTED_NAMES!r}, got {names!r}')
+
+
+class YoloDetector:
+    """Implements alpr.interfaces.Detector.
+
+    expected_sha256: SHA256 the checkpoint must have (from the model manifest/config). It is checked
+    before the checkpoint is deserialized. Pass None only for ad-hoc experiments.
+    """
+
+    def __init__(self, checkpoint: str | Path, expected_sha256: str | None, device: str | int | None = None,
+                 imgsz: int = 640, model_loader: Callable[[str], Any] | None = None):
         self.checkpoint = str(checkpoint)
         if not Path(self.checkpoint).is_file():
-            raise FileNotFoundError(f'detector checkpoint not found: {self.checkpoint}')
+            raise CheckpointError(f'detector checkpoint not found: {self.checkpoint}')
         self.checkpoint_sha256 = file_sha256(self.checkpoint)
-        self.model = YOLO(self.checkpoint)
+        if expected_sha256 is not None and self.checkpoint_sha256 != expected_sha256.lower():
+            raise CheckpointError(f'checkpoint sha256 mismatch: expected {expected_sha256}, got {self.checkpoint_sha256}')
+        self.model = (model_loader or _default_loader)(self.checkpoint)
+        check_model_head(self.model)
         self.device = device
         self.imgsz = imgsz
 
@@ -62,7 +95,10 @@ class YoloDetector:
         if result.boxes is not None and len(result.boxes):
             xyxy = result.boxes.xyxy.cpu().numpy().astype(np.float64)
             scores = result.boxes.conf.cpu().numpy().astype(np.float64)
-            for box, score in zip(xyxy, scores):
+            classes = result.boxes.cls.cpu().numpy().astype(np.int64)
+            for box, score, cls in zip(xyxy, scores, classes):
+                if int(cls) != 0:  # defensive: only class 0 (plate) may become a detection
+                    continue
                 x1, y1 = max(0.0, float(box[0])), max(0.0, float(box[1]))
                 x2, y2 = min(float(width), float(box[2])), min(float(height), float(box[3]))
                 if x1 >= x2 or y1 >= y2:
