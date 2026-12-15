@@ -3,24 +3,32 @@
 - Tuần / gate / người giao / người nhận: Tuần 2 / G2 / B (Khôi) / C (Hoài Anh)
 - Dữ liệu: `alpr-train-dev-v1` Version 1 (`alpr-data-v1`, split manifest SHA256 `64144acf…5d1d91b`); không dùng test.
 - Nhánh code: `feat/b-detector`. Mọi số liệu dưới đây là **dev (500 ảnh)**; **chưa chạm test**.
-- Tình trạng: các số đo dev đã có evidence. G2.1 chưa kiểm đủ theo định nghĩa gate (xem mục Gate). Chưa có số liệu test.
+- Tình trạng: các số đo dev (G2.2–G2.6) và G2.1 đều có evidence thật (xem mục Gate). Chưa có số liệu test.
+- Gói bàn giao: `b-detector-w2.zip`, **24.161.392 byte, SHA256 `03a4713d3e7f70bb2af21f174a1929c9f06d0165b7410f96f208de7b69a32264`**. Link tải (Google Drive, ai có link đều xem được): https://drive.google.com/file/d/12QE7ETnxgshKPYAl1pMQXOWmTwziXzjt/view?usp=drive_link — sau khi tải, C kiểm `Get-FileHash <file> -Algorithm SHA256` (Windows) hoặc `sha256sum <file>` (Linux) phải đúng giá trị này. (bản này thay hoàn toàn bản ZIP cũ 24.139.830 byte đã gửi ngày 13/12; bản cũ có crop JSONL sai contract và manifest sai schema, **không dùng nữa**).
 
 ## Inventory và khả năng dùng lại
 
 | Artifact | Đường dẫn | SHA256 / kích thước | Loại | Có trong Git |
 | --- | --- | --- | --- | --- |
 | Detector checkpoint (YOLOv8n, 1 lớp `plate`) | `artifacts/detector/best.pt` (cục bộ), bản gốc `/kaggle/working/runs/b-detector/weights/best.pt` | `e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a` / 5.600.566 byte | runtime | Không (artifacts bị Git bỏ qua) |
-| Model manifest | `reports/w2-detector/detector-model-manifest.json` | — | manifest | Có |
-| Metric dev | `reports/w2-detector/dev-detection-metrics.json` | — | evaluator | Có |
-| Kết quả từng ảnh (top-1) | `reports/w2-detector/dev-per-image.csv` | — | evaluator | Có |
-| Tóm tắt predicted crops | `reports/w2-detector/predicted-dev-crops-summary.json` | — | evaluator | Có |
-| Mọi detection dev (score ≥ 0,001) | `dev-detections.jsonl` trong `b-detector-w2.zip` | — | evaluator | Không |
-| Predicted dev crops (500 PNG) + `predicted-dev-crops.jsonl` | `predicted-dev-crops/` trong `b-detector-w2.zip` | zip 24.139.830 byte | evaluator/train | Không |
+| Model manifest (`ModelManifest`, READY, đã validate) | `reports/w2-detector/detector-model-manifest.json` | tạo trên Kaggle, ultralytics 8.3.0, `data_manifest_sha256 25259a91…c640b2`, `split_manifest_sha256 64144acf…5d1d91b`, `config_sha256 f3c888ea…da49c` | manifest | Có |
+| Config runtime/train | `configs/detector-v1.json` (bản copy `reports/w2-detector/detector-v1.json`) | `f3c888eae163fcd24276cd242c17b2b2cbe75b397fa9745fec04a2b0159da49c` / 860 byte | runtime | Có |
+| Metric dev | `reports/w2-detector/dev-detection-metrics.json` | `3d78f84b0b8645da1818ac2aa4d5407bfabf575d1ca54ff19af111faa934cefe` | evaluator | Có |
+| Kết quả từng ảnh (top-1) | `reports/w2-detector/dev-per-image.csv` | `0bdb259faab7330966655b0c1ab65a1b6a052148712c97c7bd0f35d9602a70da` | evaluator | Có |
+| Tóm tắt predicted crops | `reports/w2-detector/predicted-dev-crops-summary.json` | `06c07e35646f22317945f4d921ae57eeeb0ca283a36f1cba61c6fb3f2f6a87ff` | evaluator | Có |
+| Bằng chứng G2.1 | `reports/w2-detector/g21-reload-log.json`, `g21-reload-console.txt` | — | kiểm gate | Có |
+| Khóa môi trường (`pip freeze` đầy đủ) | `reports/w2-detector/pip-freeze.txt` | — | môi trường | Có |
+| Mọi detection dev (score ≥ 0,001) | `dev-detections.jsonl` trong `b-detector-w2.zip` | `3cb335f09c4ecf345af581c5c65df3cb6b9bfad7577652d7f4fd806e60a54fd8` / 178.290 byte | evaluator | Không |
+| Predicted dev crops (500 PNG) | `predicted-dev-crops/` trong `b-detector-w2.zip` | — | evaluator/train | Không |
+| `predicted-dev-crops.jsonl` (chuẩn `OCRCrop`, không có `score`) | trong `b-detector-w2.zip` | `c7facfec84d960b1b8dccc9acced2d99fb1613aed506733073f8a366bfec15a3` / 356.839 byte | evaluator | Không |
+| `predicted-dev-top1-detections.jsonl` (`DetectionPrediction`, có `score`) | trong `b-detector-w2.zip` | `6ca8d9ed50f598ca651149ef1a91d03ccd0feadfdfc0a2b8c5e8ddfee5a59e7a` / 172.781 byte | evaluator | Không |
+| Gói bàn giao | `b-detector-w2.zip` (chứa `best.pt`, manifest, config, evidence, crops, log G2.1, `pip-freeze.txt`) | `03a4713d3e7f70bb2af21f174a1929c9f06d0165b7410f96f208de7b69a32264` / 24.161.392 byte | gói | Không |
 | Adapter `detect()` | `src/alpr/detection/detector.py` | — | runtime | Có |
 | Evaluator detection | `src/alpr/evaluation/detection.py`, test `tests/test_detection_eval.py` | — | evaluator | Có |
-| Script train/evaluate/export | `scripts/b_detector.py` | — | công cụ | Có |
+| Script train/evaluate/export/manifest | `scripts/b_detector.py` | — | công cụ | Có |
+| Script kiểm G2.1 (nạp lại offline, 20 ảnh) | `scripts/g21_reload_check.py` | — | công cụ | Có |
 
-`best.pt` và gói crops không nằm trong Git (quy định dự án). **B gửi `b-detector-w2.zip` cho C qua kênh nhóm / Kaggle**; C kiểm hash `best.pt` sau khi nhận.
+`best.pt` và gói crops không nằm trong Git (quy định dự án). B bàn giao `b-detector-w2.zip` qua link Drive ở đầu file; C kiểm SHA256 của ZIP rồi kiểm hash `best.pt` bên trong sau khi giải nén.
 
 ## Gate và kết quả thật (dev, N = 500)
 
@@ -31,7 +39,9 @@
 | G2.4 mAP50 | 1,0 | ≥ 0,8 | đạt ngưỡng |
 | G2.5 mAP50-95 | 0,7614 | ≥ 0,5 | đạt ngưỡng |
 | G2.6 Predicted crops hợp lệ | 500/500, coverage 1,0, không lỗi crop, không ảnh miss | = 1 | đạt |
-| G2.1 Detector nạp lại | Chưa kiểm đủ: chưa chạy 20 ảnh + kiểm manifest/offline reload theo định nghĩa gate | = 1 | **CHƯA ĐO** |
+| G2.1 Detector nạp lại | Tiến trình Python mới, mạng bị chặn (`network_blocked: true`), kiểm hash/task/1 lớp khi nạp, chạy 20 ảnh dev đầu tiên: **20/20** ảnh cho đúng detection của lần `evaluate` (bbox ≤ 0,5 px, score ≤ 1e-3) | = 1 | **đạt** (Kaggle 15/12/2026, log `g21-reload-log.json`) |
+
+Lệnh G2.1 (đã chạy thật, log ở `reports/w2-detector/g21-reload-console.txt`): `python -X utf8 scripts/g21_reload_check.py --bundle <bundle> --checkpoint <best.pt> --reference <out>/dev-detections.jsonl --out <out>/g21-reload-log.json`. Phạm vi: chặn mạng bằng cách ghi đè socket trong chính tiến trình (không phải VM tắt internet); chỉ đọc split dev.
 
 AP theo ngưỡng IoU: 0,5–0,65 → 1,0; 0,70 → 0,990; 0,75 → 0,968; 0,80 → 0,862; 0,85 → 0,583; 0,90 → 0,206; 0,95 → 0,005.
 Evaluator: `alpr-det-eval-v1` (101 điểm nội suy kiểu COCO, mỗi ảnh một GT, tối đa 100 detection/ảnh, score ≥ 0,001).
@@ -59,7 +69,8 @@ top = select_top1(dets, 0.25)
 
 ## Tái lập (đã chạy thật trên Kaggle)
 
-Môi trường: Kaggle, Python 3.13.16, torch 2.11.0+cu130, ultralytics 8.3.0, 1× Tesla T4 (15 GB). Chưa khóa lockfile; khác với đề xuất ban đầu torch 2.5.1.
+Môi trường: Kaggle, Python 3.13.16, torch 2.11.0+cu130, torchvision 0.26.0+cu130, ultralytics 8.3.0, numpy 1.26.4, opencv-python 4.11.0.86, pillow 13.0.0, jsonschema 4.26.0, PyYAML 6.0.3, Tesla T4. Danh sách đầy đủ ở `reports/w2-detector/pip-freeze.txt` (chụp từ chính phiên đã chạy evaluate/export/G2.1 bản cuối). Khác với đề xuất ban đầu torch 2.5.1.
+`pip install ultralytics==8.3.0` hạ numpy xuống 1.26.4 và in nhiều dòng đỏ "dependency conflicts" với các gói có sẵn của Kaggle (shap, jax…); các gói đó dự án không dùng, kết quả không bị ảnh hưởng.
 Train: YOLOv8n khởi tạo từ `yolov8n.pt` (COCO, tải từ release Ultralytics 8.3.0; chưa ghi giấy phép riêng), imgsz 640, batch 16, seed 42, deterministic, tắt flip, patience 5, 30 epoch, toàn bộ 5.000 ảnh train; thời gian train 0,521 giờ.
 
 ```text
@@ -81,8 +92,9 @@ Pilot trước đó (3 epoch, 20% train) chỉ để kiểm tốc độ/lỗi, k
 - CCPD Base khá dễ và mỗi ảnh chỉ có một biển số; recall 1,0 trên dev không bảo đảm cho dữ liệu khó (Blur/Tilt/Challenge…), chưa đo.
 - 1 FP là ở protocol P/R nhiều bbox (có ảnh có thêm bbox thứ hai ≥ 0,25); pipeline chỉ dùng top-1 nên không ảnh hưởng crops.
   Chưa phân tích ảnh nào (per-image CSV chỉ lưu top-1).
-- Chưa làm: kiểm nạp lại offline đủ 20 ảnh (G2.1), lockfile môi trường, ghi giấy phép/URL checkpoint khởi tạo, phân tích lỗi chi tiết, `RunManifest` đầy đủ hash (data/split/config).
-- `detector-model-manifest.json` trong Git sẽ được thay bằng bản tạo trên Kaggle (ultralytics 8.3.0) cùng gói ZIP mới; bản manifest cũ không hợp lệ theo `ModelManifest`.
+- Chưa làm: ghi giấy phép/URL chính thức của checkpoint khởi tạo `yolov8n.pt`, phân tích 1 FP cụ thể, đo trên dữ liệu khó (ngoài `ccpd_base`).
+- Đã làm lại theo review PR #5: manifest đúng `ModelManifest` (có test), crop JSONL đúng `OCRCrop` (không `score`), từ chối bundle thiếu/thừa ID dev so với split manifest Version 1, loader kiểm SHA256/task/một lớp `plate`, lockfile môi trường, G2.1 có log thật. `pytest tests/test_detection_eval.py tests/test_detection_contract.py`: **25 passed** trên máy cục bộ (Python 3.12.6).
+- Lưu ý `pip freeze` ghi `ultralytics==8.3.0`; `framework_version` trong manifest cũng là `8.3.0` (manifest tạm tạo trên máy cục bộ có 8.3.209 đã bị thay).
 - Test chưa được mở; không export crop test.
 
 ## Checklist người nhận

@@ -2,14 +2,65 @@
   "contract_version": "alpr-contract-v1",
   "manifest_version": "alpr-manifest-v1",
   "status": "READY",
+  "created_at": "2026-12-15T06:31:20+00:00",
   "model_kind": "detector",
   "architecture": "yolov8n",
   "framework_version": "8.3.0",
   "checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
-  "checkpoint_size_bytes": 5600566,
-  "pretrained_init": "yolov8n.pt",
-  "seed": 42,
-  "imgsz": 640,
-  "runtime_conf": 0.25,
-  "nms_iou": 0.5
+  "data_manifest_sha256": "25259a911376b898498615d9811826e7127c6e045941f86933a8f381adc640b2",
+  "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b",
+  "config_sha256": "f3c888eae163fcd24276cd242c17b2b2cbe75b397fa9745fec04a2b0159da49c",
+  "charset_sha256": null,
+  "preprocess_version": "ultralytics-letterbox640-rgb-v1",
+  "decoder_version": null,
+  "artifacts": [
+    {
+      "path": "best.pt",
+      "sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+      "size_bytes": 5600566,
+      "role": "checkpoint"
+    },
+    {
+      "path": "detector-v1.json",
+      "sha256": "f3c888eae163fcd24276cd242c17b2b2cbe75b397fa9745fec04a2b0159da49c",
+      "size_bytes": 860,
+      "role": "runtime"
+    },
+    {
+      "path": "dev-detection-metrics.json",
+      "sha256": "3d78f84b0b8645da1818ac2aa4d5407bfabf575d1ca54ff19af111faa934cefe",
+      "size_bytes": 666,
+      "role": "evidence"
+    },
+    {
+      "path": "dev-detections.jsonl",
+      "sha256": "3cb335f09c4ecf345af581c5c65df3cb6b9bfad7577652d7f4fd806e60a54fd8",
+      "size_bytes": 178290,
+      "role": "evidence"
+    },
+    {
+      "path": "dev-per-image.csv",
+      "sha256": "0bdb259faab7330966655b0c1ab65a1b6a052148712c97c7bd0f35d9602a70da",
+      "size_bytes": 68826,
+      "role": "evidence"
+    },
+    {
+      "path": "predicted-dev-crops.jsonl",
+      "sha256": "c7facfec84d960b1b8dccc9acced2d99fb1613aed506733073f8a366bfec15a3",
+      "size_bytes": 356839,
+      "role": "evidence"
+    },
+    {
+      "path": "predicted-dev-top1-detections.jsonl",
+      "sha256": "6ca8d9ed50f598ca651149ef1a91d03ccd0feadfdfc0a2b8c5e8ddfee5a59e7a",
+      "size_bytes": 172781,
+      "role": "evidence"
+    },
+    {
+      "path": "predicted-dev-crops-summary.json",
+      "sha256": "06c07e35646f22317945f4d921ae57eeeb0ca283a36f1cba61c6fb3f2f6a87ff",
+      "size_bytes": 127,
+      "role": "evidence"
+    }
+  ]
 }
