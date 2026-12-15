@@ -3,8 +3,9 @@
 Run from the repo root, e.g. on Kaggle after `git clone`:
   python -X utf8 scripts/b_detector.py make-yaml --bundle auto --out work/data.yaml
 
-evaluate/export-crops/manifest verify the checkpoint SHA256 against configs/detector-v1.json (or
---expected-sha256) BEFORE loading it, and require the dev IDs to match the pinned split manifest.
+evaluate/export-crops/manifest verify the checkpoint SHA256 against configs/detector-v1.json BEFORE loading it
+(--expected-sha256 may only restate the config hash; a different value is rejected), and require the dev IDs to
+match the pinned split manifest.
 """
 from __future__ import annotations
 
@@ -38,8 +39,18 @@ def load_config(path: str | Path) -> dict:
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
+def resolve_expected_sha256(override: str | None, config: dict) -> str:
+    """The checkpoint hash comes from the packaged config. --expected-sha256 may only restate it: a different
+    value would let a manifest/result be tied to a hash that the shipped config does not pin."""
+    pinned = config['detector_checkpoint_sha256']
+    if override and override.lower() != pinned.lower():
+        raise SystemExit(f'--expected-sha256 {override} differs from detector_checkpoint_sha256 {pinned} in the '
+                         'config; change the config (and re-release) instead of overriding the hash')
+    return pinned
+
+
 def make_detector(args, config: dict) -> YoloDetector:
-    expected = args.expected_sha256 or config['detector_checkpoint_sha256']
+    expected = resolve_expected_sha256(args.expected_sha256, config)
     return YoloDetector(args.checkpoint, expected_sha256=expected, device=args.device)
 
 
@@ -91,7 +102,7 @@ def cmd_manifest(args) -> None:
     out.mkdir(parents=True, exist_ok=True)
     config_path = Path(args.config)
     config = load_config(config_path)
-    expected = args.expected_sha256 or config['detector_checkpoint_sha256']
+    expected = resolve_expected_sha256(args.expected_sha256, config)
     ckpt_hash = file_sha256(args.checkpoint)
     if ckpt_hash != expected:
         raise SystemExit(f'checkpoint sha256 mismatch: expected {expected}, got {ckpt_hash}')
@@ -148,14 +159,16 @@ def main() -> None:
         e.add_argument('--conf', type=float, default=RUNTIME_CONF)
         e.add_argument('--device', default=None)
         e.add_argument('--config', default=str(DEFAULT_CONFIG))
-        e.add_argument('--expected-sha256', default=None, help='override the checkpoint hash in the config')
+        e.add_argument('--expected-sha256', default=None,
+                       help='optional assertion: must equal detector_checkpoint_sha256 in the config')
     m = sub.add_parser('manifest')
     m.add_argument('--checkpoint', required=True)
     m.add_argument('--bundle', required=True, help='bundle root: split-manifest.json is read from here')
     m.add_argument('--data-manifest', required=True, help='data-manifest.json of the released data version')
     m.add_argument('--out-dir', default='work/out')
     m.add_argument('--config', default=str(DEFAULT_CONFIG))
-    m.add_argument('--expected-sha256', default=None)
+    m.add_argument('--expected-sha256', default=None,
+                   help='optional assertion: must equal detector_checkpoint_sha256 in the config')
     args = p.parse_args()
     if args.cmd == 'manifest':
         args.split_manifest = str(Path(args.bundle) / 'split-manifest.json')

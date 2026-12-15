@@ -271,6 +271,74 @@ def test_manifest_cli_rejects_wrong_checkpoint_hash(tmp_path, monkeypatch):
         load_driver().main()
 
 
+def test_manifest_cli_rejects_expected_sha_that_differs_from_config(tmp_path, monkeypatch):
+    # The dangerous case: the override equals the real checkpoint hash but the shipped config pins another one.
+    # Without the check the manifest would be READY while its config_sha256 pins a different checkpoint.
+    ckpt, ckpt_hash = checkpoint(tmp_path)
+    config = tmp_path / 'cfg.json'
+    config.write_text(json.dumps({'detector_checkpoint_sha256': 'd' * 64, 'framework': {'ultralytics': '8.3.0'},
+                                  'data': {'split_manifest_sha256': H}}), encoding='utf-8')
+    out = tmp_path / 'o'
+    monkeypatch.setattr(sys, 'argv', ['b', 'manifest', '--checkpoint', str(ckpt), '--bundle', str(tmp_path),
+                                      '--data-manifest', str(config), '--out-dir', str(out), '--config', str(config),
+                                      '--expected-sha256', ckpt_hash])
+    with pytest.raises(SystemExit, match='differs from detector_checkpoint_sha256'):
+        load_driver().main()
+    assert not (out / 'detector-model-manifest.json').exists()
+
+
+def test_expected_sha_override_may_only_restate_the_config_hash():
+    driver = load_driver()
+    config = {'detector_checkpoint_sha256': 'a' * 64}
+    assert driver.resolve_expected_sha256(None, config) == 'a' * 64
+    assert driver.resolve_expected_sha256('A' * 64, config) == 'a' * 64
+    with pytest.raises(SystemExit, match='differs'):
+        driver.resolve_expected_sha256('b' * 64, config)
+
+
+def test_evaluate_and_export_reject_override_that_differs_from_config(tmp_path):
+    from types import SimpleNamespace
+    ckpt, ckpt_hash = checkpoint(tmp_path)
+    args = SimpleNamespace(checkpoint=str(ckpt), expected_sha256=ckpt_hash, device=None)
+    with pytest.raises(SystemExit, match='differs'):
+        load_driver().make_detector(args, {'detector_checkpoint_sha256': 'e' * 64})
+
+
+# ---------- G2.1 script: never PASS on fewer than 20 checked images ----------
+def load_g21():
+    spec = importlib.util.spec_from_file_location('g21_script', REPO / 'scripts' / 'g21_reload_check.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_g21_gate_needs_at_least_20_checked_images_and_blocked_network():
+    gate = load_g21().gate_passes
+    assert gate(20, True, True)
+    assert gate(500, True, True)
+    assert not gate(0, True, True)          # --n 0 used to report PASS
+    assert not gate(19, True, True)
+    assert not gate(20, False, True)        # one image differs from the reference run
+    assert not gate(20, True, False)        # network was reachable
+
+
+@pytest.mark.parametrize('extra', [['--n', '0'], ['--n', '19'], ['--min-images', '5']])
+def test_g21_cli_refuses_a_sample_below_the_minimum(tmp_path, monkeypatch, extra):
+    # parser.error() exits before the detector is loaded and before the socket patch, so this test is side-effect free
+    monkeypatch.setattr(sys, 'argv', ['g21', '--bundle', str(tmp_path), '--checkpoint', str(tmp_path / 'x.pt'),
+                                      '--reference', str(tmp_path / 'r.jsonl'), *extra])
+    with pytest.raises(SystemExit) as exc:
+        load_g21().main()
+    assert exc.value.code == 2
+
+
+def test_detector_requirements_pin_ultralytics_and_keep_pillow_below_13():
+    text = (REPO / 'requirements-detector.txt').read_text(encoding='utf-8')
+    data = (REPO / 'requirements-data.txt').read_text(encoding='utf-8')
+    assert 'ultralytics==8.3.0' in text and '-r requirements-data.txt' in text
+    assert 'Pillow>=10.4,<13' in data     # the Kaggle image ships Pillow 13; the clean env must not
+
+
 # ---------- committed artifacts ----------
 def test_committed_config_pins_the_released_split_manifest():
     config = json.loads((REPO / 'configs' / 'detector-v1.json').read_text(encoding='utf-8'))
