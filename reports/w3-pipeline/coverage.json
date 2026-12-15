@@ -1,0 +1,31 @@
+{
+  "N": 500,
+  "Nselected": 500,
+  "Ncrop_valid": 500,
+  "Nmatched": 500,
+  "Nunmatched": 0,
+  "coverage": 1.0,
+  "schema_validated": 500,
+  "wrong_text": 59,
+  "failure_counts": {},
+  "examples": [
+    {
+      "sample_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5",
+      "truth": "皖AGU822",
+      "prediction": "皖AGU67Z",
+      "iou": 0.8912684716505505
+    },
+    {
+      "sample_id": "9c897c65-c044-42ad-b7cf-64744caac73e",
+      "truth": "皖A1K199",
+      "prediction": "皖A1K19",
+      "iou": 0.9049573608806922
+    },
+    {
+      "sample_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d",
+      "truth": "浙A069LX",
+      "prediction": "皖A069LX",
+      "iou": 0.9010544389616516
+    }
+  ]
+}

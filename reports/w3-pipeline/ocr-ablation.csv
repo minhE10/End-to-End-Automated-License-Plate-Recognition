@@ -1,0 +1,4 @@
+﻿run,epochs_completed,best_epoch,dev_images,exact,accuracy,edits,gt_chars,CER
+pilot,2,1,200,0,0.0,1400,1400,1.0
+grayscale,22,17,500,438,0.876,94,3500,0.026857142857142857
+clahe,40,40,500,260,0.52,374,3500,0.10685714285714286

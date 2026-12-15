@@ -1,0 +1,93 @@
+{
+  "contract_version": "alpr-contract-v1",
+  "manifest_version": "alpr-manifest-v1",
+  "status": "TEMPLATE_NOT_A_RELEASE",
+  "created_at": "2026-12-15T16:57:25.172030+00:00",
+  "release_id": "bc-dev-candidate-9b91760",
+  "git_commit": "9b91760834b65cb83296ed36de8261e11369d75c",
+  "protocol_version": "alpr-custom-base-group-v1",
+  "frozen_run_manifest_sha256": "013d75cbc3995f750afcc406558042d3fd9a3760831304340093ad9abd4ce34e",
+  "source_manifest_sha256": "905c0e5ba99655ba2bdac02a987d5e918fabcbd78aa388f4145a307665045d0d",
+  "data_manifest_sha256": "25259a911376b898498615d9811826e7127c6e045941f86933a8f381adc640b2",
+  "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b",
+  "config_sha256": "84e8484415d2b4b1e534bf6f6fa2cc5506bfe0a40ac532bd06c4617806116229",
+  "charset_sha256": "f77e2ec87e92a0fa1b13495ae7c2b3ad5267387431c981c1110932e2bcb8c87d",
+  "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+  "runtime_inventory": [
+    {
+      "path": "detector/best.pt",
+      "sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+      "size_bytes": 5600566,
+      "role": "checkpoint"
+    },
+    {
+      "path": "ocr/best.pt",
+      "sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "size_bytes": 7602371,
+      "role": "checkpoint"
+    },
+    {
+      "path": "reports/w3-pipeline/inference-config.json",
+      "sha256": "84e8484415d2b4b1e534bf6f6fa2cc5506bfe0a40ac532bd06c4617806116229",
+      "size_bytes": 403,
+      "role": "runtime"
+    },
+    {
+      "path": "manifests/data-v1/charset.json",
+      "sha256": "f77e2ec87e92a0fa1b13495ae7c2b3ad5267387431c981c1110932e2bcb8c87d",
+      "size_bytes": 952,
+      "role": "runtime"
+    }
+  ],
+  "evaluation_inventory": [
+    {
+      "path": "reports/w3-pipeline/predictions.json",
+      "sha256": "340f764b7024988e5c52c3e260534146641a8893dd986e28e59af7acedefe8b4",
+      "size_bytes": 652928,
+      "role": "evidence"
+    },
+    {
+      "path": "reports/w3-pipeline/metrics.json",
+      "sha256": "a4aaae16d20b82aa4d1ff7a8845000202478cfcccd08f765bea7901f68f05f82",
+      "size_bytes": 412,
+      "role": "evidence"
+    },
+    {
+      "path": "reports/w3-pipeline/coverage.json",
+      "sha256": "690beffad9a855c148e21560b218e6d42517ba5bccdf5815327baa9ba6f22ec3",
+      "size_bytes": 698,
+      "role": "evidence"
+    },
+    {
+      "path": "reports/w3-pipeline/reload20.json",
+      "sha256": "f913f0ed9b66d08b4021a78eaba5333141bd6b216fc46c02d8192b88657b7c97",
+      "size_bytes": 1285,
+      "role": "evidence"
+    },
+    {
+      "path": "reports/w3-pipeline/clean-cpu-reload20.json",
+      "sha256": "75f4e910bee048e98d48df013aacfdf5cbb129506db3e45a300040f1aa351c52",
+      "size_bytes": 176,
+      "role": "evidence"
+    },
+    {
+      "path": "reports/w3-pipeline/clean-cpu-predictions20.json",
+      "sha256": "64733eb94142e93192854fe657ba7ef5839e2b5713bd8ab7cfefca86b5d5c794",
+      "size_bytes": 24501,
+      "role": "evidence"
+    },
+    {
+      "path": "reports/w3-pipeline/ocr-ablation.csv",
+      "sha256": "b425af3a81e9a89f1db45d2b523fd062337a070d4fc2954751b7dec6e9782b1e",
+      "size_bytes": 227,
+      "role": "evidence"
+    }
+  ],
+  "gate_decisions": {
+    "G1": "CHƯA ĐO",
+    "G2": "CHƯA ĐO",
+    "G3": "CHƯA ĐO",
+    "G4": "CHƯA ĐO"
+  }
+}

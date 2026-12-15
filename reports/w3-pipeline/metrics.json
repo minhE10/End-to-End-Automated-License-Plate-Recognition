@@ -1,0 +1,23 @@
+{
+  "pipeline_all": {
+    "N": 500,
+    "edits": 84,
+    "gt_characters": 3500,
+    "exact": 441,
+    "cer_micro": 0.024,
+    "exact_accuracy": 0.882,
+    "evaluation_error": null
+  },
+  "ocr_pred_matched": {
+    "N": 500,
+    "edits": 84,
+    "gt_characters": 3500,
+    "exact": 441,
+    "cer_micro": 0.024,
+    "exact_accuracy": 0.882,
+    "evaluation_error": null
+  },
+  "status_counts": {
+    "ok": 500
+  }
+}
