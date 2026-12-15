@@ -41,14 +41,18 @@ Số Ultralytics tự báo trong log train (mAP50-95 ≈ 0,789) dùng cách nộ
 
 - Policy runtime: `detect()` trả mọi candidate sau NMS IoU 0,50, score ≥ 0,001, bbox pixel ảnh gốc (đã undo letterbox, đã clip), sắp theo score giảm, hòa thì theo bbox.
   `select_top1(dets, conf=0.25)` chọn một bbox; không có bbox ≥ 0,25 → `no_detection`/`low_confidence` do orchestrator quyết định.
-- Predicted crops: top-1, conf ≥ 0,25, crop chữ nhật padding 0, lưu PNG RGB. Mỗi dòng JSONL có `crop_id`, `sample_id`, `bbox_xyxy`, `score`, `sha256`, `parent_image_sha256`, `detector_checkpoint_sha256`, `plate_text_nfc = null`.
-  `crop_kind = pred_bbox`. Không nhầm với GT crops (`gt_bbox`).
+- Predicted crops: top-1, conf ≥ 0,25, crop chữ nhật padding 0, lưu PNG RGB. Mỗi dòng `predicted-dev-crops.jsonl` theo đúng `OCRCrop` của data-contract (**không có `score`**): `crop_id` (`<sample_id>:pred0`), `sample_id`, `bbox_xyxy`, `sha256`, `parent_image_sha256`, `detector_checkpoint_sha256`, `plate_text_nfc = null`, `crop_kind = pred_bbox`. Không nhầm với GT crops (`gt_bbox`).
+  `score` nằm ở `predicted-dev-top1-detections.jsonl` (bản ghi `DetectionPrediction`, `detection_id` = `<sample_id>:d0`, tương ứng crop có cùng `sample_id`).
 - Đầu vào `RuntimeImage.pixels` là uint8 RGB; adapter tự đổi sang BGR đúng một lần cho Ultralytics.
 
 ```python
 from alpr.detection.detector import YoloDetector, select_top1
 from alpr.interfaces import RuntimeImage
-det = YoloDetector("artifacts/detector/best.pt")          # cần ultralytics==8.3.0
+# SHA256 mong đợi nằm trong configs/detector-v1.json (detector_checkpoint_sha256);
+# hash được kiểm TRƯỚC khi nạp, và checkpoint phải là task=detect, đúng một lớp {0: "plate"}.
+EXPECTED = "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+det = YoloDetector("artifacts/detector/best.pt", expected_sha256=EXPECTED)   # cần ultralytics==8.3.0
+# sai hash / sai task / nhiều lớp / thiếu file -> CheckpointError, không trả kết quả sai âm thầm
 dets = det.detect(RuntimeImage(sample_id, pixels_uint8_rgb))
 top = select_top1(dets, 0.25)
 ```
@@ -63,8 +67,10 @@ python -X utf8 scripts/b_detector.py make-yaml --bundle auto --out /kaggle/worki
 python -X utf8 scripts/b_detector.py train --data /kaggle/working/data.yaml --epochs 30 --project /kaggle/working/runs --name b-detector
 python -X utf8 scripts/b_detector.py evaluate --bundle <bundle> --checkpoint <best.pt> --out /kaggle/working/out
 python -X utf8 scripts/b_detector.py export-crops --bundle <bundle> --checkpoint <best.pt> --out /kaggle/working/out
-python -X utf8 scripts/b_detector.py manifest --checkpoint <best.pt> --out /kaggle/working/out/detector-model-manifest.json
+python -X utf8 scripts/b_detector.py manifest --checkpoint <best.pt> --bundle <bundle> --data-manifest manifests/data-v1/data-manifest.json --out-dir /kaggle/working/out
 ```
+
+`evaluate`/`export-crops` đọc SHA256 mong đợi từ `configs/detector-v1.json` (đổi bằng `--expected-sha256`), từ chối bundle thiếu/thừa ID dev so với split manifest Version 1. `manifest` xác minh hash checkpoint và split manifest, copy `best.pt` + config vào `--out-dir`, rồi ghi `detector-model-manifest.json` đã validate theo `ModelManifest`.
 
 Trên Kaggle phải tắt các tích hợp ngoài của Ultralytics (wandb, raytune…) nếu không train lỗi; bản `scripts/b_detector.py` mới tự tắt.
 Pilot trước đó (3 epoch, 20% train) chỉ để kiểm tốc độ/lỗi, không dùng để báo cáo.
@@ -76,7 +82,7 @@ Pilot trước đó (3 epoch, 20% train) chỉ để kiểm tốc độ/lỗi, k
 - 1 FP là ở protocol P/R nhiều bbox (có ảnh có thêm bbox thứ hai ≥ 0,25); pipeline chỉ dùng top-1 nên không ảnh hưởng crops.
   Chưa phân tích ảnh nào (per-image CSV chỉ lưu top-1).
 - Chưa làm: kiểm nạp lại offline đủ 20 ảnh (G2.1), lockfile môi trường, ghi giấy phép/URL checkpoint khởi tạo, phân tích lỗi chi tiết, `RunManifest` đầy đủ hash (data/split/config).
-- `detector-model-manifest.json` hiện chỉ có checkpoint hash/kiến trúc/tham số chính; các hash data/split/config chưa điền.
+- `detector-model-manifest.json` trong Git sẽ được thay bằng bản tạo trên Kaggle (ultralytics 8.3.0) cùng gói ZIP mới; bản manifest cũ không hợp lệ theo `ModelManifest`.
 - Test chưa được mở; không export crop test.
 
 ## Checklist người nhận
