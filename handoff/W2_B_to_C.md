@@ -16,13 +16,17 @@
 | Metric dev | `reports/w2-detector/dev-detection-metrics.json` | `3d78f84b0b8645da1818ac2aa4d5407bfabf575d1ca54ff19af111faa934cefe` | evaluator | Có |
 | Kết quả từng ảnh (top-1) | `reports/w2-detector/dev-per-image.csv` | `0bdb259faab7330966655b0c1ab65a1b6a052148712c97c7bd0f35d9602a70da` | evaluator | Có |
 | Tóm tắt predicted crops | `reports/w2-detector/predicted-dev-crops-summary.json` | `06c07e35646f22317945f4d921ae57eeeb0ca283a36f1cba61c6fb3f2f6a87ff` | evaluator | Có |
-| Bằng chứng G2.1 | `reports/w2-detector/g21-reload-log.json`, `g21-reload-console.txt` | — | kiểm gate | Có |
-| Khóa môi trường (`pip freeze` đầy đủ) | `reports/w2-detector/pip-freeze.txt` | — | môi trường | Có |
+| Bằng chứng G2.1 (venv sạch, ≥ 20 ảnh) | `reports/w2-detector/g21-reload-log.json`, `g21-reload-console.txt` | — | kiểm gate | Có |
+| Danh sách gói cài được cho detector | `requirements-detector.txt` (ultralytics==8.3.0, numpy<2, Pillow<13 qua `requirements-data.txt`) | — | môi trường | Có |
+| Khóa môi trường đã kiểm trên venv sạch (65 gói, không có đường dẫn cục bộ) | `reports/w2-detector/clean-env-freeze.txt` | — | môi trường | Có |
+| Kết quả pytest trong venv sạch (33 passed) | `reports/w2-detector/clean-env-pytest-console.txt` | — | kiểm môi trường | Có |
 | Mọi detection dev (score ≥ 0,001) | `dev-detections.jsonl` trong `b-detector-w2.zip` | `3cb335f09c4ecf345af581c5c65df3cb6b9bfad7577652d7f4fd806e60a54fd8` / 178.290 byte | evaluator | Không |
 | Predicted dev crops (500 PNG) | `predicted-dev-crops/` trong `b-detector-w2.zip` | — | evaluator/train | Không |
 | `predicted-dev-crops.jsonl` (chuẩn `OCRCrop`, không có `score`) | trong `b-detector-w2.zip` | `c7facfec84d960b1b8dccc9acced2d99fb1613aed506733073f8a366bfec15a3` / 356.839 byte | evaluator | Không |
 | `predicted-dev-top1-detections.jsonl` (`DetectionPrediction`, có `score`) | trong `b-detector-w2.zip` | `6ca8d9ed50f598ca651149ef1a91d03ccd0feadfdfc0a2b8c5e8ddfee5a59e7a` / 172.781 byte | evaluator | Không |
-| Gói bàn giao | `b-detector-w2.zip` (chứa `best.pt`, manifest, config, evidence, crops, log G2.1, `pip-freeze.txt`) | `03a4713d3e7f70bb2af21f174a1929c9f06d0165b7410f96f208de7b69a32264` / 24.161.392 byte | gói | Không |
+| Gói bàn giao | `b-detector-w2.zip` (chứa `best.pt`, manifest, config, evidence, crops, log G2.1 bản đầu, `pip-freeze.txt`) | `03a4713d3e7f70bb2af21f174a1929c9f06d0165b7410f96f208de7b69a32264` / 24.161.392 byte | gói | Không |
+
+Trong ZIP, `pip-freeze.txt` là toàn bộ image Kaggle (có `google-colab @ file:///colabtools/…`, `Pillow==13.0.0`), **không cài được và không dùng**; `g21-reload-log.json`/`g21-reload-console.txt` trong ZIP là bản đầu. Bản có hiệu lực là các file trong Git ở `reports/w2-detector/` (bảng trên). Checkpoint, manifest, crops và metrics trong ZIP không đổi.
 | Adapter `detect()` | `src/alpr/detection/detector.py` | — | runtime | Có |
 | Evaluator detection | `src/alpr/evaluation/detection.py`, test `tests/test_detection_eval.py` | — | evaluator | Có |
 | Script train/evaluate/export/manifest | `scripts/b_detector.py` | — | công cụ | Có |
@@ -39,9 +43,9 @@
 | G2.4 mAP50 | 1,0 | ≥ 0,8 | đạt ngưỡng |
 | G2.5 mAP50-95 | 0,7614 | ≥ 0,5 | đạt ngưỡng |
 | G2.6 Predicted crops hợp lệ | 500/500, coverage 1,0, không lỗi crop, không ảnh miss | = 1 | đạt |
-| G2.1 Detector nạp lại | Tiến trình Python mới, mạng bị chặn (`network_blocked: true`), kiểm hash/task/1 lớp khi nạp, chạy 20 ảnh dev đầu tiên: **20/20** ảnh cho đúng detection của lần `evaluate` (bbox ≤ 0,5 px, score ≤ 1e-3) | = 1 | **đạt** (Kaggle 15/12/2026, log `g21-reload-log.json`) |
+| G2.1 Detector nạp lại | Tiến trình Python mới trong venv sạch, mạng bị chặn (`network_blocked: true`), kiểm hash/task/1 lớp khi nạp, chạy 20 ảnh dev đầu tiên: **20/20** ảnh cho đúng detection của lần `evaluate` (bbox ≤ 0,5 px, score ≤ 1e-3) | ≥ 20 ảnh đã kiểm và cả 20 khớp | **đạt** (Kaggle 15/12/2026, log `g21-reload-log.json`, `min_images: 20`) |
 
-Lệnh G2.1 (đã chạy thật, log ở `reports/w2-detector/g21-reload-console.txt`): `python -X utf8 scripts/g21_reload_check.py --bundle <bundle> --checkpoint <best.pt> --reference <out>/dev-detections.jsonl --out <out>/g21-reload-log.json`. Phạm vi: chặn mạng bằng cách ghi đè socket trong chính tiến trình (không phải VM tắt internet); chỉ đọc split dev.
+Lệnh G2.1 (đã chạy thật, log ở `reports/w2-detector/g21-reload-console.txt`): `python -X utf8 scripts/g21_reload_check.py --bundle <bundle> --checkpoint <best.pt> --reference <out>/dev-detections.jsonl --out <out>/g21-reload-log.json`. Script **chỉ báo PASS khi đã kiểm ≥ 20 ảnh** (`--min-images` mặc định 20, không cho đặt dưới 20; `--n` nhỏ hơn mức tối thiểu bị từ chối trước khi chạy). Phạm vi: chặn mạng bằng cách ghi đè socket trong chính tiến trình; Kaggle không cho tách mạng ở mức hệ điều hành (`unshare -rn` thất bại) nên **không phải** môi trường tắt internet thật. Chỉ đọc split dev. Reference là lần `evaluate` chạy trong chính venv sạch đó; so với bản phát hành xem mục "Môi trường cài được".
 
 AP theo ngưỡng IoU: 0,5–0,65 → 1,0; 0,70 → 0,990; 0,75 → 0,968; 0,80 → 0,862; 0,85 → 0,583; 0,90 → 0,206; 0,95 → 0,005.
 Evaluator: `alpr-det-eval-v1` (101 điểm nội suy kiểu COCO, mỗi ảnh một GT, tối đa 100 detection/ảnh, score ≥ 0,001).
@@ -69,7 +73,22 @@ top = select_top1(dets, 0.25)
 
 ## Tái lập (đã chạy thật trên Kaggle)
 
-Môi trường: Kaggle, Python 3.13.16, torch 2.11.0+cu130, torchvision 0.26.0+cu130, ultralytics 8.3.0, numpy 1.26.4, opencv-python 4.11.0.86, pillow 13.0.0, jsonschema 4.26.0, PyYAML 6.0.3, Tesla T4. Danh sách đầy đủ ở `reports/w2-detector/pip-freeze.txt` (chụp từ chính phiên đã chạy evaluate/export/G2.1 bản cuối). Khác với đề xuất ban đầu torch 2.5.1.
+Môi trường train/evaluate bản phát hành: Kaggle (image sẵn có), Python 3.13.16, torch 2.11.0+cu130, torchvision 0.26.0+cu130, ultralytics 8.3.0, numpy 1.26.4, opencv-python 4.11.0.86, pillow 13.0.0, jsonschema 4.26.0, PyYAML 6.0.3, Tesla T4. Khác với đề xuất ban đầu torch 2.5.1. Danh sách gói của image Kaggle đó không cài lại được; dùng mục "Môi trường cài được" bên dưới.
+
+## Môi trường cài được (cho C)
+
+```text
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Linux: source .venv/bin/activate
+pip install -r requirements-detector.txt
+pip install pytest
+python -m pytest tests/test_detection_eval.py tests/test_detection_contract.py -q   # 33 passed
+```
+
+`requirements-detector.txt` ghim `ultralytics==8.3.0`, `numpy>=1.26,<2` và kế thừa `requirements-data.txt` (`Pillow>=10.4,<13`, `jsonschema`). `torch` không bị ghim: ultralytics tự kéo bản mới nhất tương thích.
+
+Đã chạy thật trên venv trống (Kaggle 15/12/2026, Python 3.13.16, tạo bằng `uv venv`): torch 2.15.0+cu132, ultralytics 8.3.0, numpy 1.26.4, **Pillow 12.3.0**, CUDA True; khóa môi trường 65 gói ở `reports/w2-detector/clean-env-freeze.txt`. Kết quả trong venv này: pytest **33 passed**; `evaluate` cho precision 0,9980, recall 1,0, mAP50 1,0, mAP50-95 0,7614 và `dev-detection-metrics.json`, `predicted-dev-crops-summary.json` **trùng hash** với bản phát hành; G2.1 PASS 20/20.
+Các file `dev-detections.jsonl`, `dev-per-image.csv`, `predicted-dev-crops.jsonl`, `predicted-dev-top1-detections.jsonl` chạy lại trong venv này **không trùng hash** với bản trong ZIP vì torch đổi từ 2.11 lên 2.15; đã so từng giá trị: số dòng, ID, thứ tự, cấu trúc giống hệt, **lệch toạ độ/score tối đa 0,000122** (nhiễu số thực 32 bit, nhỏ hơn ngưỡng G2.1 0,5 px khoảng 4000 lần), không ảnh nào đổi top-1. Vì vậy hash trong manifest vẫn là hash của bản trong ZIP; C dùng ZIP, không cần sinh lại.
 `pip install ultralytics==8.3.0` hạ numpy xuống 1.26.4 và in nhiều dòng đỏ "dependency conflicts" với các gói có sẵn của Kaggle (shap, jax…); các gói đó dự án không dùng, kết quả không bị ảnh hưởng.
 Train: YOLOv8n khởi tạo từ `yolov8n.pt` (COCO, tải từ release Ultralytics 8.3.0; chưa ghi giấy phép riêng), imgsz 640, batch 16, seed 42, deterministic, tắt flip, patience 5, 30 epoch, toàn bộ 5.000 ảnh train; thời gian train 0,521 giờ.
 
@@ -81,7 +100,7 @@ python -X utf8 scripts/b_detector.py export-crops --bundle <bundle> --checkpoint
 python -X utf8 scripts/b_detector.py manifest --checkpoint <best.pt> --bundle <bundle> --data-manifest manifests/data-v1/data-manifest.json --out-dir /kaggle/working/out
 ```
 
-`evaluate`/`export-crops` đọc SHA256 mong đợi từ `configs/detector-v1.json` (đổi bằng `--expected-sha256`), từ chối bundle thiếu/thừa ID dev so với split manifest Version 1. `manifest` xác minh hash checkpoint và split manifest, copy `best.pt` + config vào `--out-dir`, rồi ghi `detector-model-manifest.json` đã validate theo `ModelManifest`.
+`evaluate`/`export-crops` đọc SHA256 mong đợi từ `configs/detector-v1.json` (`detector_checkpoint_sha256`). `--expected-sha256` chỉ là xác nhận tuỳ chọn: **giá trị phải bằng hash trong config, khác thì lệnh dừng** (muốn đổi checkpoint phải sửa config và phát hành lại, không ghi đè bằng tham số). Cả ba lệnh từ chối bundle thiếu/thừa ID dev so với split manifest Version 1. `manifest` xác minh hash checkpoint và split manifest, copy `best.pt` + config vào `--out-dir`, rồi ghi `detector-model-manifest.json` đã validate theo `ModelManifest`.
 
 Trên Kaggle phải tắt các tích hợp ngoài của Ultralytics (wandb, raytune…) nếu không train lỗi; bản `scripts/b_detector.py` mới tự tắt.
 Pilot trước đó (3 epoch, 20% train) chỉ để kiểm tốc độ/lỗi, không dùng để báo cáo.
@@ -93,7 +112,8 @@ Pilot trước đó (3 epoch, 20% train) chỉ để kiểm tốc độ/lỗi, k
 - 1 FP là ở protocol P/R nhiều bbox (có ảnh có thêm bbox thứ hai ≥ 0,25); pipeline chỉ dùng top-1 nên không ảnh hưởng crops.
   Chưa phân tích ảnh nào (per-image CSV chỉ lưu top-1).
 - Chưa làm: ghi giấy phép/URL chính thức của checkpoint khởi tạo `yolov8n.pt`, phân tích 1 FP cụ thể, đo trên dữ liệu khó (ngoài `ccpd_base`).
-- Đã làm lại theo review PR #5: manifest đúng `ModelManifest` (có test), crop JSONL đúng `OCRCrop` (không `score`), từ chối bundle thiếu/thừa ID dev so với split manifest Version 1, loader kiểm SHA256/task/một lớp `plate`, lockfile môi trường, G2.1 có log thật. `pytest tests/test_detection_eval.py tests/test_detection_contract.py`: **25 passed** trên máy cục bộ (Python 3.12.6).
+- Đã làm lại theo review PR #5: manifest đúng `ModelManifest` (có test), crop JSONL đúng `OCRCrop` (không `score`), từ chối bundle thiếu/thừa ID dev so với split manifest Version 1, loader kiểm SHA256/task/một lớp `plate`, lockfile môi trường, G2.1 có log thật. `pytest tests/test_detection_eval.py tests/test_detection_contract.py`: **33 passed** trên máy cục bộ (Python 3.12.6) và trong venv sạch trên Kaggle (Python 3.13.16).
+- Đã làm lại theo review lần 2 của PR #5: G2.1 chỉ PASS khi kiểm đủ ≥ 20 ảnh (có test hồi quy cho `--n 0`, `--n 19`, `--min-images 5`), `manifest`/`evaluate`/`export-crops` từ chối `--expected-sha256` khác hash trong config (có test hồi quy), thêm `requirements-detector.txt` và kiểm trên venv sạch.
 - Lưu ý `pip freeze` ghi `ultralytics==8.3.0`; `framework_version` trong manifest cũng là `8.3.0` (manifest tạm tạo trên máy cục bộ có 8.3.209 đã bị thay).
 - Test chưa được mở; không export crop test.
 

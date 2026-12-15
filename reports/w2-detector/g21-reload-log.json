@@ -1,6 +1,7 @@
 {
   "gate": "G2.1",
   "n_images": 20,
+  "min_images": 20,
   "network_blocked": true,
   "checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
   "expected_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
