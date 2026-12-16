@@ -1,0 +1,22 @@
+{
+  "config_version": "alpr-detector-config-v1",
+  "architecture": "yolov8n",
+  "framework": {"ultralytics": "8.3.0"},
+  "task": "detect",
+  "classes": {"0": "plate"},
+  "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "pretrained_init": "yolov8n.pt",
+  "data": {
+    "data_version": "alpr-data-v1",
+    "protocol_version": "alpr-custom-base-group-v1",
+    "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b"
+  },
+  "train": {
+    "imgsz": 640, "epochs": 30, "batch": 16, "patience": 5, "seed": 42, "deterministic": true,
+    "fliplr": 0.0, "flipud": 0.0, "fraction": 1.0, "workers": 2
+  },
+  "runtime": {
+    "imgsz": 640, "candidate_conf": 0.001, "runtime_conf": 0.25, "nms_iou": 0.5, "max_det": 100,
+    "top_k": 1, "crop_kind": "pred_bbox", "crop_padding": 0
+  }
+}

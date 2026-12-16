@@ -1,0 +1,8 @@
+{
+  "N_dev": 500,
+  "N_crops": 500,
+  "N_no_detection_or_low_conf": 0,
+  "N_crop_error": 0,
+  "conf": 0.25,
+  "coverage": 1.0
+}

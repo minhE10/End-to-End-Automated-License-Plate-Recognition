@@ -1,0 +1,172 @@
+{
+  "gate": "G2.1",
+  "n_images": 20,
+  "min_images": 20,
+  "network_blocked": true,
+  "checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "expected_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b",
+  "all_ok": true,
+  "images": [
+    {
+      "sample_id": "0596f7e3-9162-4408-bef9-f6bfc987428c",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "b01a0c3d-02b4-4e9e-9cf6-6525c2a9ed8c",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "48a337a1-f13d-493a-b832-4067f6b0afbc",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "5befb4bf-0e48-4ef0-be84-1d4c74878e6f",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "ec57e66c-1c98-4aa9-a2e9-3b2f88f4b66b",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "47d2e5a4-6f43-421c-b63b-2858cf444b15",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "9c897c65-c044-42ad-b7cf-64744caac73e",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "5c3fbbc1-2a44-4ab3-85c7-5a98a4bdf6ed",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "40be6e24-1c82-4ed1-934c-0895ccfb83a9",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "5a4f9664-80e3-4954-a8e6-5cea12599727",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "f380dbc6-0a7e-42d7-b330-7a09a0c51045",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "c8458e82-bf3d-4136-b8fc-f3d041ae8c8e",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "0b9a4734-9024-4aaa-941c-f17660126dab",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "1518c1bd-90aa-470a-9151-7b238ead4039",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "c2e2c8df-33c0-4b73-bc83-27cd1624c01f",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "f3a2e864-4d61-4b0e-8aeb-2ec150a87f1c",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "0c33b20e-6900-405a-a7de-8475db48e242",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    },
+    {
+      "sample_id": "9e48f608-e938-47a2-af36-424a450f6d83",
+      "n_new": 1,
+      "n_ref": 1,
+      "max_bbox_diff_px": 0.0,
+      "max_score_diff": 0.0,
+      "ok": true
+    }
+  ]
+}

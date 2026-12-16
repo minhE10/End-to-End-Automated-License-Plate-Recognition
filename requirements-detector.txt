@@ -1,0 +1,8 @@
+# Detector runtime (B -> C). Installable in a clean venv (no Kaggle/Colab image packages):
+#   python -m venv .venv && .venv/bin/pip install -r requirements-detector.txt
+# torch/torchvision are resolved by ultralytics for the local platform; the versions that were actually
+# installed and tested in a clean venv are recorded in reports/w2-detector/clean-env-freeze.txt.
+# (reports/w2-detector/pip-freeze.txt is the whole Kaggle image, kept only as a record; do not install it.)
+-r requirements-data.txt
+ultralytics==8.3.0
+numpy>=1.26,<2

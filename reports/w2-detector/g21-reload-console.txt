@@ -1,0 +1,15 @@
+OS_NETWORK_NAMESPACE=no (fallback: chặn socket trong tiến trình)
+Error in sitecustomize; set PYTHONVERBOSE for traceback:
+ModuleNotFoundError: No module named 'wrapt'
+{
+  "gate": "G2.1",
+  "n_images": 20,
+  "min_images": 20,
+  "network_blocked": true,
+  "checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "expected_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a",
+  "split_manifest_sha256": "64144acff07c9a4bd55fb54d4bb6542258314416b4e9789897a09c5ba5d1d91b",
+  "all_ok": true
+}
+20/20 images match the reference run (need >= 20)
+G2.1 PASS
