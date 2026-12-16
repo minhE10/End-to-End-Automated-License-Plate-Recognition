@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "matched": 500,
+  "metrics_identical": true,
+  "max_bbox_coordinate_delta_pixels": 0.0,
+  "environment": "Fresh isolated Python 3.12 venv; same machine",
+  "model_and_inference_changes": false,
+  "first_test_exposure": "reports/runs/test-eval-v1/evaluation/test-exposure.json",
+  "replay": "reports/runs/d-clean-test-eval/run-manifest.json"
+}

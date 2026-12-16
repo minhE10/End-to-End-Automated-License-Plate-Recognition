@@ -1,0 +1,662 @@
+[
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "0596f7e3-9162-4408-bef9-f6bfc987428c",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "0596f7e3-9162-4408-bef9-f6bfc987428c",
+      "detection_id": "0596f7e3-9162-4408-bef9-f6bfc987428c:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        220.29336547851562,
+        463.5541687011719,
+        558.2456665039062,
+        576.6967163085938
+      ],
+      "score": 0.8547766804695129,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "0596f7e3-9162-4408-bef9-f6bfc987428c",
+      "crop_id": "0596f7e3-9162-4408-bef9-f6bfc987428c:d0",
+      "text_nfc": "皖MMZ113",
+      "confidence": 0.9981240630149841,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖MMZ113",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 2969.882900128141
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "b01a0c3d-02b4-4e9e-9cf6-6525c2a9ed8c",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "b01a0c3d-02b4-4e9e-9cf6-6525c2a9ed8c",
+      "detection_id": "b01a0c3d-02b4-4e9e-9cf6-6525c2a9ed8c:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        215.4790802001953,
+        451.2326965332031,
+        562.96533203125,
+        551.307373046875
+      ],
+      "score": 0.8403096795082092,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "b01a0c3d-02b4-4e9e-9cf6-6525c2a9ed8c",
+      "crop_id": "b01a0c3d-02b4-4e9e-9cf6-6525c2a9ed8c:d0",
+      "text_nfc": "皖AY522M",
+      "confidence": 0.997916042804718,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AY522M",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 172.47359990142286
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "48a337a1-f13d-493a-b832-4067f6b0afbc",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "48a337a1-f13d-493a-b832-4067f6b0afbc",
+      "detection_id": "48a337a1-f13d-493a-b832-4067f6b0afbc:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        263.73419189453125,
+        445.66363525390625,
+        594.66162109375,
+        551.10693359375
+      ],
+      "score": 0.8347957730293274,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "48a337a1-f13d-493a-b832-4067f6b0afbc",
+      "crop_id": "48a337a1-f13d-493a-b832-4067f6b0afbc:d0",
+      "text_nfc": "皖AS9W86",
+      "confidence": 0.9986836314201355,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AS9W86",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 166.7804999742657
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5",
+      "detection_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        247.0082244873047,
+        472.56988525390625,
+        490.45782470703125,
+        617.2262573242188
+      ],
+      "score": 0.8503173589706421,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5",
+      "crop_id": "208f193f-08fb-40cc-84e6-3b9e28f165b5:d0",
+      "text_nfc": "皖AGU67Z",
+      "confidence": 0.7431129217147827,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AGU67Z",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 113.42850001528859
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "5befb4bf-0e48-4ef0-be84-1d4c74878e6f",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "5befb4bf-0e48-4ef0-be84-1d4c74878e6f",
+      "detection_id": "5befb4bf-0e48-4ef0-be84-1d4c74878e6f:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        244.48251342773438,
+        486.7490539550781,
+        495.8866882324219,
+        616.7736206054688
+      ],
+      "score": 0.8368503451347351,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "5befb4bf-0e48-4ef0-be84-1d4c74878e6f",
+      "crop_id": "5befb4bf-0e48-4ef0-be84-1d4c74878e6f:d0",
+      "text_nfc": "苏AM20M9",
+      "confidence": 0.8770132064819336,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "苏AM20M9",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 132.0623999927193
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "ec57e66c-1c98-4aa9-a2e9-3b2f88f4b66b",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "ec57e66c-1c98-4aa9-a2e9-3b2f88f4b66b",
+      "detection_id": "ec57e66c-1c98-4aa9-a2e9-3b2f88f4b66b:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        145.6727752685547,
+        450.57928466796875,
+        552.5673217773438,
+        564.1992797851562
+      ],
+      "score": 0.8274930119514465,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "ec57e66c-1c98-4aa9-a2e9-3b2f88f4b66b",
+      "crop_id": "ec57e66c-1c98-4aa9-a2e9-3b2f88f4b66b:d0",
+      "text_nfc": "皖ADX275",
+      "confidence": 0.9623891711235046,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖ADX275",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 167.3876999411732
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "47d2e5a4-6f43-421c-b63b-2858cf444b15",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "47d2e5a4-6f43-421c-b63b-2858cf444b15",
+      "detection_id": "47d2e5a4-6f43-421c-b63b-2858cf444b15:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        53.69337844848633,
+        489.9044494628906,
+        322.53363037109375,
+        605.4155883789062
+      ],
+      "score": 0.8381220102310181,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "47d2e5a4-6f43-421c-b63b-2858cf444b15",
+      "crop_id": "47d2e5a4-6f43-421c-b63b-2858cf444b15:d0",
+      "text_nfc": "皖AGU202",
+      "confidence": 0.9745391011238098,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AGU202",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 246.08290009200573
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "9c897c65-c044-42ad-b7cf-64744caac73e",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "9c897c65-c044-42ad-b7cf-64744caac73e",
+      "detection_id": "9c897c65-c044-42ad-b7cf-64744caac73e:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        260.5050048828125,
+        444.6426696777344,
+        476.61627197265625,
+        556.2545776367188
+      ],
+      "score": 0.8516237735748291,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "9c897c65-c044-42ad-b7cf-64744caac73e",
+      "crop_id": "9c897c65-c044-42ad-b7cf-64744caac73e:d0",
+      "text_nfc": "皖A1K19",
+      "confidence": 0.9681695103645325,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A1K19",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 175.2134000416845
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "5c3fbbc1-2a44-4ab3-85c7-5a98a4bdf6ed",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "5c3fbbc1-2a44-4ab3-85c7-5a98a4bdf6ed",
+      "detection_id": "5c3fbbc1-2a44-4ab3-85c7-5a98a4bdf6ed:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        376.228271484375,
+        543.6174926757812,
+        559.7987670898438,
+        634.2846069335938
+      ],
+      "score": 0.8303483724594116,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "5c3fbbc1-2a44-4ab3-85c7-5a98a4bdf6ed",
+      "crop_id": "5c3fbbc1-2a44-4ab3-85c7-5a98a4bdf6ed:d0",
+      "text_nfc": "皖AWQ797",
+      "confidence": 0.9152845144271851,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AWQ797",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 191.4035000372678
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "40be6e24-1c82-4ed1-934c-0895ccfb83a9",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "40be6e24-1c82-4ed1-934c-0895ccfb83a9",
+      "detection_id": "40be6e24-1c82-4ed1-934c-0895ccfb83a9:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        217.9524688720703,
+        469.7052307128906,
+        595.6349487304688,
+        580.1847534179688
+      ],
+      "score": 0.827253520488739,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "40be6e24-1c82-4ed1-934c-0895ccfb83a9",
+      "crop_id": "40be6e24-1c82-4ed1-934c-0895ccfb83a9:d0",
+      "text_nfc": "皖AZ8L90",
+      "confidence": 0.9983949661254883,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AZ8L90",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 131.75070006400347
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "5a4f9664-80e3-4954-a8e6-5cea12599727",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "5a4f9664-80e3-4954-a8e6-5cea12599727",
+      "detection_id": "5a4f9664-80e3-4954-a8e6-5cea12599727:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        224.3999786376953,
+        471.0248718261719,
+        549.7177124023438,
+        614.3034057617188
+      ],
+      "score": 0.8862026333808899,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "5a4f9664-80e3-4954-a8e6-5cea12599727",
+      "crop_id": "5a4f9664-80e3-4954-a8e6-5cea12599727:d0",
+      "text_nfc": "皖AD3X23",
+      "confidence": 0.9988093972206116,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AD3X23",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 139.01739986613393
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d",
+      "detection_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        209.8387451171875,
+        484.8719177246094,
+        515.0933837890625,
+        576.6792602539062
+      ],
+      "score": 0.8354827165603638,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d",
+      "crop_id": "3d3f004a-007e-4404-9ff4-0556f4b04c6d:d0",
+      "text_nfc": "皖A069LX",
+      "confidence": 0.9089134335517883,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A069LX",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 191.24299986287951
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "f380dbc6-0a7e-42d7-b330-7a09a0c51045",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "f380dbc6-0a7e-42d7-b330-7a09a0c51045",
+      "detection_id": "f380dbc6-0a7e-42d7-b330-7a09a0c51045:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        242.0419921875,
+        442.5235900878906,
+        546.5150756835938,
+        553.6452026367188
+      ],
+      "score": 0.8561437726020813,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "f380dbc6-0a7e-42d7-b330-7a09a0c51045",
+      "crop_id": "f380dbc6-0a7e-42d7-b330-7a09a0c51045:d0",
+      "text_nfc": "皖A0L159",
+      "confidence": 0.9185851216316223,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A0L159",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 210.50760010257363
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "c8458e82-bf3d-4136-b8fc-f3d041ae8c8e",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "c8458e82-bf3d-4136-b8fc-f3d041ae8c8e",
+      "detection_id": "c8458e82-bf3d-4136-b8fc-f3d041ae8c8e:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        241.1432647705078,
+        558.76904296875,
+        488.5156555175781,
+        641.1141357421875
+      ],
+      "score": 0.8196210861206055,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "c8458e82-bf3d-4136-b8fc-f3d041ae8c8e",
+      "crop_id": "c8458e82-bf3d-4136-b8fc-f3d041ae8c8e:d0",
+      "text_nfc": "皖A00P89",
+      "confidence": 0.961481511592865,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A00P89",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 209.46609997190535
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "0b9a4734-9024-4aaa-941c-f17660126dab",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "0b9a4734-9024-4aaa-941c-f17660126dab",
+      "detection_id": "0b9a4734-9024-4aaa-941c-f17660126dab:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        296.3937683105469,
+        445.4189453125,
+        602.494384765625,
+        558.1123046875
+      ],
+      "score": 0.8453202247619629,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "0b9a4734-9024-4aaa-941c-f17660126dab",
+      "crop_id": "0b9a4734-9024-4aaa-941c-f17660126dab:d0",
+      "text_nfc": "皖AU220C",
+      "confidence": 0.9978059530258179,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AU220C",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 213.94299995154142
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "1518c1bd-90aa-470a-9151-7b238ead4039",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "1518c1bd-90aa-470a-9151-7b238ead4039",
+      "detection_id": "1518c1bd-90aa-470a-9151-7b238ead4039:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        254.64463806152344,
+        371.8247985839844,
+        543.7265014648438,
+        493.1625061035156
+      ],
+      "score": 0.8569599390029907,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "1518c1bd-90aa-470a-9151-7b238ead4039",
+      "crop_id": "1518c1bd-90aa-470a-9151-7b238ead4039:d0",
+      "text_nfc": "皖A1J171",
+      "confidence": 0.9971984028816223,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A1J171",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 127.25849985145032
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "c2e2c8df-33c0-4b73-bc83-27cd1624c01f",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "c2e2c8df-33c0-4b73-bc83-27cd1624c01f",
+      "detection_id": "c2e2c8df-33c0-4b73-bc83-27cd1624c01f:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        221.85299682617188,
+        432.4068603515625,
+        413.700439453125,
+        503.95184326171875
+      ],
+      "score": 0.7989507913589478,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "c2e2c8df-33c0-4b73-bc83-27cd1624c01f",
+      "crop_id": "c2e2c8df-33c0-4b73-bc83-27cd1624c01f:d0",
+      "text_nfc": "皖A698M7",
+      "confidence": 0.9981439113616943,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A698M7",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 124.10190002992749
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "f3a2e864-4d61-4b0e-8aeb-2ec150a87f1c",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "f3a2e864-4d61-4b0e-8aeb-2ec150a87f1c",
+      "detection_id": "f3a2e864-4d61-4b0e-8aeb-2ec150a87f1c:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        226.45945739746094,
+        458.5633850097656,
+        487.8074951171875,
+        569.3089599609375
+      ],
+      "score": 0.8322316408157349,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "f3a2e864-4d61-4b0e-8aeb-2ec150a87f1c",
+      "crop_id": "f3a2e864-4d61-4b0e-8aeb-2ec150a87f1c:d0",
+      "text_nfc": "皖ATS365",
+      "confidence": 0.9878199696540833,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖ATS365",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 199.83049994334579
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "0c33b20e-6900-405a-a7de-8475db48e242",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "0c33b20e-6900-405a-a7de-8475db48e242",
+      "detection_id": "0c33b20e-6900-405a-a7de-8475db48e242:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        261.9093933105469,
+        446.4530334472656,
+        459.7598571777344,
+        512.2770385742188
+      ],
+      "score": 0.8071858286857605,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "0c33b20e-6900-405a-a7de-8475db48e242",
+      "crop_id": "0c33b20e-6900-405a-a7de-8475db48e242:d0",
+      "text_nfc": "皖A36CG2",
+      "confidence": 0.9717963933944702,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖A36CG2",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 142.8841999731958
+  },
+  {
+    "contract_version": "alpr-contract-v1",
+    "sample_id": "9e48f608-e938-47a2-af36-424a450f6d83",
+    "status": "ok",
+    "selected_detection": {
+      "sample_id": "9e48f608-e938-47a2-af36-424a450f6d83",
+      "detection_id": "9e48f608-e938-47a2-af36-424a450f6d83:d0",
+      "class_id": 0,
+      "bbox_xyxy": [
+        256.4235534667969,
+        505.59844970703125,
+        481.72216796875,
+        578.9476318359375
+      ],
+      "score": 0.8287962079048157,
+      "detector_checkpoint_sha256": "e8f5d425cf2daafbe6c8baac7fbd0e94ada8cba030e224c9ad26b0b5b4eb9a2a"
+    },
+    "ocr": {
+      "sample_id": "9e48f608-e938-47a2-af36-424a450f6d83",
+      "crop_id": "9e48f608-e938-47a2-af36-424a450f6d83:d0",
+      "text_nfc": "皖AVE791",
+      "confidence": 0.9978417158126831,
+      "confidence_kind": "mean_greedy_nonblank_maxprob",
+      "decoder_version": "greedy-ctc-v1",
+      "recognizer_checkpoint_sha256": "ff1d38e0040d23aec53a2f952d8ea12b7ecdb7ccfe9787296ea927ddac4c84be",
+      "charset_sha256": "b4ee9b5d9ca6e9082056a4ba7d22f4a29f3fa806d17b2a7a7e79a4f85a0f9dbe",
+      "status": "ok"
+    },
+    "text_nfc": "皖AVE791",
+    "error_code": null,
+    "run_id": "w3-bc",
+    "latency_ms": 147.63839985243976
+  }
+]

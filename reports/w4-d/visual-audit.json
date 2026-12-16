@@ -1,0 +1,22 @@
+{
+  "review_type": "Agent visual inspection of all four contact sheets",
+  "reviewed_error_count": 46,
+  "source": "reports/runs/d-analysis/error-audit.json",
+  "observations": {
+    "dark_appearance_audit_indices": [
+      13,
+      21,
+      26,
+      38
+    ],
+    "strong_bright_or_glare_appearance_audit_indices": [
+      11,
+      14,
+      36
+    ],
+    "repeated_character_deletion_audit_indices": [
+      36
+    ]
+  },
+  "limitation": "Appearance observations are qualitative; they do not establish causal explanations for model errors. No human sign-off asserted."
+}
