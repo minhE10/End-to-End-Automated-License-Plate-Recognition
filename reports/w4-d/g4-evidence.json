@@ -1,0 +1,66 @@
+{
+  "technical_result": "PASS",
+  "scope": "D01-D05,D07; report, slides and presentation/demo script excluded by user",
+  "lead_signoff": "NOT_ASSERTED",
+  "tests": {
+    "passed": 99,
+    "total": 99,
+    "environment": "Fresh Python 3.12 venv on the same Windows machine"
+  },
+  "checks": {
+    "G4.1": {
+      "passed": true,
+      "observed": "6/6 demo fixtures; 3/3 actual batch results"
+    },
+    "G4.2": {
+      "passed": true,
+      "observed": 0.908,
+      "minimum": 0.4,
+      "N": 500
+    },
+    "G4.3": {
+      "passed": true,
+      "observed": 0.023428571428571427,
+      "maximum": 0.35,
+      "N_characters": 3500
+    },
+    "G4.4": {
+      "passed": true,
+      "observed": 0.908,
+      "N": 500
+    },
+    "G4.5": {
+      "passed": true,
+      "observed": "11/11 required metrics; six strata attributes; all denominators 500"
+    },
+    "G4.6": {
+      "passed": true,
+      "observed": {
+        "io_decode_ms": {
+          "p50": 6.384050007909536,
+          "p95": 7.244879979407415
+        },
+        "pipeline_ms": {
+          "p50": 61.66375000611879,
+          "p95": 84.27205501793651
+        },
+        "io_plus_pipeline_ms": {
+          "p50": 67.95860000420362,
+          "p95": 90.82426997192668
+        }
+      },
+      "device": "cpu"
+    },
+    "G4.7": {
+      "passed": true,
+      "observed": "GT/predicted test crops; dev grayscale/CLAHE; 46/46 error audit; offline clean reload20 and full test replay"
+    }
+  },
+  "no_model_tuning_after_test": true,
+  "caveats": [
+    "Custom CCPD2019 Base group split; not the official CCPD benchmark",
+    "CPU timing only; RSS observed at forward boundaries, not continuous OS peak",
+    "Strata bins are post-exposure descriptive analysis",
+    "OCR-empty fixture is an injected model result; checkpoint mismatch uses an intentionally wrong file"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "changed_preexisting_files": [
+    "scripts/validate_plan.py"
+  ],
+  "reason": "Planning validator now prunes virtual environments/generated data and accepts UTF-8 BOM source files; no inference or evaluation metric code changed",
+  "new_code": "D demo, latency benchmark, descriptive analysis, gate checks and package tooling",
+  "model_threshold_decoder_changes": false,
+  "affected_checks_rerun": [
+    "Full test suite in fresh venv: 99 passed",
+    "Planning validator: PASS"
+  ],
+  "prior_test_and_clean_replay_unchanged": true
+}

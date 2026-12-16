@@ -5,6 +5,8 @@ import ast
 import csv
 import hashlib
 import json
+import fnmatch
+import os
 from pathlib import Path
 import re
 import sys
@@ -18,6 +20,20 @@ except ImportError as exc:
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "docs/plan"
+
+
+def project_files(pattern):
+    """Prune local environments, downloaded data and generated runs before traversal."""
+    excluded = {".git", ".pytest_cache", "__pycache__", "node_modules", "dist", "build"}
+    generated = {"reports/runs", "data/raw", "data/processed", "data/splits", "data/crops",
+                 "evaluation/private", "artifacts"}
+    for directory, children, names in os.walk(ROOT):
+        base = Path(directory)
+        children[:] = [name for name in children if name not in excluded and not name.startswith(".venv")
+                       and (base / name).relative_to(ROOT).as_posix() not in generated]
+        for name in names:
+            if fnmatch.fnmatch(name, pattern):
+                yield base / name
 
 
 def require(condition: bool, message: str) -> None:
@@ -61,7 +77,7 @@ UniqueSafeLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG,
 
 def check_links():
     count = 0
-    for path in ROOT.rglob("*.md"):
+    for path in project_files("*.md"):
         if ".git" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
@@ -224,10 +240,10 @@ def check_runtime_boundary():
 
 
 def main():
-    documents = {path: read_json(path) for path in ROOT.rglob("*.json") if ".git" not in path.parts}
-    config_files = list(ROOT.rglob("*.yaml"))
+    documents = {path: read_json(path) for path in project_files("*.json")}
+    config_files = list(project_files("*.yaml"))
     configs = {path: yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueSafeLoader) for path in config_files}
-    csv_files = {path: read_csv(path) for path in ROOT.rglob("*.csv")}
+    csv_files = {path: read_csv(path) for path in project_files("*.csv")}
     contract = documents[PLAN / "data-contract.json"]
     benchmarks = documents[PLAN / "weekly-benchmarks.json"]
     templates = check_schema(contract, documents)
@@ -241,15 +257,15 @@ def main():
         require(all(row[key] == "null" for key in ["n_images", "n_gt_chars", "coverage", "cer_micro", "exact_accuracy", "e2e_accuracy"]),
                 "Fabricated experiment metric")
     py_count = 0
-    for path in ROOT.rglob("*.py"):
+    for path in project_files("*.py"):
         if ".git" not in path.parts:
-            ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+            ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
             py_count += 1
     links = check_links()
     print(f"PASS: {len(documents)} JSON, {len(configs)} YAML, {len(csv_files)} CSV, "
           f"{templates} schema templates, {count} benchmarks, {links} local links, {py_count} Python files.")
     print("PASS: schema/ownership/versions/charset/CTC, Markdown-JSON-CSV agreement; 4 x(34+6)=160 hours.")
-    print("Scope: planning validation only. Dataset/model gates remain CHƯA ĐO.")
+    print("Scope: planning validation only. Consult measured run evidence for dataset/model gate status.")
 
 
 if __name__ == "__main__":

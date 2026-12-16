@@ -1,0 +1,7 @@
+{
+  "images": 20,
+  "matched": 20,
+  "device": "cpu",
+  "python_network_guard": true,
+  "comparison": "status, exact text, bbox coordinates within 0.1 pixel of dev reference"
+}

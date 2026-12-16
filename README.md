@@ -9,6 +9,12 @@ Hai metric chính là **CER micro** và **End-to-End Accuracy trên toàn bộ �
 
 ## Trạng thái thực tế
 
+Cập nhật phần D ngày 16/12/2026: pipeline frozen B/C đã chạy test đủ **500 ảnh**,
+E2E **454/500 (90,8%)**, CER **82/3.500 (2,3429%)**. Có demo ảnh đơn/batch offline,
+latency 200 ảnh dev, strata và audit toàn bộ 46 lỗi. Xem [bàn giao D](handoff/W4_D.md),
+[cách chạy demo](demo/README.md) và [bằng chứng G4](reports/w4-d/g4-evidence.json).
+Báo cáo đồ án, slide và kịch bản demo được để lại theo yêu cầu người dùng.
+
 Đã tạo bộ kế hoạch tiếng Việt, schema, config/template, Protocol Python và công cụ kiểm tra/xuất PDF.
 Đã triển khai công cụ phần A: parser CCPD, dedup/group split, xuất nhãn YOLO/GT crops,
 charset/preprocessing, metric nền tảng, CLI audit/prepare và notebook Kaggle tự chứa code.
@@ -24,10 +30,10 @@ Chủ sở hữu xác nhận đã cấp Can administrate cho `champer011`; khuy�
 Còn chờ người nhận xác nhận truy cập và chạy thử từ tài khoản của mình.
 Notebook A đã thống nhất toàn bộ quy trình từ archive Kaggle đến hai gói bàn giao, có checkpoint,
 kiểm thử nhúng, QA100 và kiểm tra nghiệm thu; xem hướng dẫn Kaggle bên dưới.
-Chưa triển khai detector, CRNN, evaluator tích hợp, CLI inference hoặc demo.
-Dataset và ZIP được giữ ngoài Git. Chưa huấn luyện, chưa có kết quả mô hình;
-CER/E2E/mAP/latency vẫn **CHƯA ĐO / null**.
-Các module detection/recognition/pipeline/demo vẫn là khung dự kiến.
+Detector, CRNN, evaluator tích hợp và demo đã có code và checkpoint thật.
+Dataset, checkpoint và ZIP được giữ ngoài Git. Số đo dev nằm trong `reports/w3-pipeline`;
+số đo test và latency tổng hợp nằm trong `reports/w4-d`. Template kế hoạch vẫn giữ null
+để phân biệt với bằng chứng thực nghiệm; không dùng template làm trạng thái hiện tại.
 Xem [hướng dẫn A trên Kaggle](docs/plan/A-kaggle-quickstart.md) để kiểm nguồn và chuẩn bị dữ liệu.
 
 ## Đọc và giao việc
@@ -71,24 +77,26 @@ python -X utf8 docs/plan/build_plan.py
 ```
 
 Lệnh cuối tạo PDF thật khi có ReportLab và font Unicode; xem [hướng dẫn tái lập](docs/plan/10-reproduction-and-status.md).
-CLI hiện có `audit-source` và `prepare-data` theo hướng dẫn A; các lệnh train/evaluate/predict/verify-gate
-trong kế hoạch vẫn là giao diện dự kiến. `prepare-data` hiện dùng cờ trực tiếp, chưa hỗ trợ `--config`.
+CLI `alpr.cli` có `audit-source` và `prepare-data`; các subcommand model trong kế hoạch
+vẫn là giao diện dự kiến. Dùng `scripts/demo.py`, `scripts/evaluate_test.py`,
+`scripts/benchmark_d.py`, `scripts/analyze_d.py`, `scripts/verify_d_release.py` cho phần D
+đã triển khai. `prepare-data` dùng cờ trực tiếp, chưa hỗ trợ `--config`.
 
 ## Cấu trúc
 
 ```text
 docs/plan/       kế hoạch, gate, hợp đồng, config và template
-src/alpr/       phần A đã có code; detection/recognition/pipeline còn dự kiến
+src/alpr/       data, detector, CRNN, pipeline, evaluator và demo offline
 configs/        chỉ dẫn cấu hình runtime; mẫu chuẩn ở docs/plan/config/
 scripts/        validator bộ kế hoạch đã triển khai
 tests/          kiểm thử code phần A, phục hồi QA và công cụ kiểm nhận
-data/           raw, processed, splits, crops; chưa có dữ liệu
+data/           raw, processed, splits, crops; dữ liệu local bị Git bỏ qua
 evaluation/     nhãn/evaluator tách khỏi runtime
 manifests/      metadata release data-v1 và checksum thật; link dataset nhóm chờ cập nhật
 handoff/        biên bản bàn giao thật theo tuần
 reports/        QA, báo cáo và PDF kế hoạch
-demo/           ứng dụng ảnh đơn/batch dự kiến
-artifacts/      checkpoint dự kiến, bị Git bỏ qua
+demo/           hướng dẫn CLI ảnh đơn/batch xuất gallery HTML, CSV và JSON
+artifacts/      checkpoint B/C local đã kiểm hash, bị Git bỏ qua
 ```
 
 Nguồn chính thức: [CCPD](https://github.com/detectRecog/CCPD),

@@ -1,0 +1,366 @@
+{
+  "binning": "Fixed descriptive bins chosen after prior test exposure; no model/config selection",
+  "definitions": {
+    "area_fraction": [
+      "<0.02",
+      "0.02–0.04",
+      ">=0.04",
+      "unknown"
+    ],
+    "tilt_deviation_degrees": [
+      "<10",
+      "10–20",
+      ">=20",
+      "unknown"
+    ],
+    "raw_brightness": [
+      "<80",
+      "80–160",
+      ">=160",
+      "unknown"
+    ],
+    "raw_blur": [
+      "<50",
+      "50–100",
+      ">=100",
+      "unknown"
+    ]
+  },
+  "tilt_definition": "max(abs(raw_tilt_horizontal-90),abs(raw_tilt_vertical-90))",
+  "area_definition": "GT bbox area / original image area",
+  "strata": [
+    {
+      "attribute": "area_fraction",
+      "group": "<0.02",
+      "N": 130,
+      "edits": 6,
+      "gt_characters": 910,
+      "exact": 124,
+      "cer_micro": 0.006593406593406593,
+      "exact_accuracy": 0.9538461538461539,
+      "evaluation_error": null,
+      "wilson95": [
+        0.9029620744454284,
+        0.9786780469319339
+      ]
+    },
+    {
+      "attribute": "area_fraction",
+      "group": "0.02–0.04",
+      "N": 273,
+      "edits": 37,
+      "gt_characters": 1911,
+      "exact": 252,
+      "cer_micro": 0.01936159079016222,
+      "exact_accuracy": 0.9230769230769231,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8852728653740555,
+        0.9491397294158569
+      ]
+    },
+    {
+      "attribute": "area_fraction",
+      "group": ">=0.04",
+      "N": 97,
+      "edits": 39,
+      "gt_characters": 679,
+      "exact": 78,
+      "cer_micro": 0.05743740795287187,
+      "exact_accuracy": 0.8041237113402062,
+      "evaluation_error": null,
+      "wilson95": [
+        0.7142162230627421,
+        0.8708605964317845
+      ]
+    },
+    {
+      "attribute": "area_fraction",
+      "group": "unknown",
+      "N": 0,
+      "edits": 0,
+      "gt_characters": 0,
+      "exact": 0,
+      "cer_micro": null,
+      "exact_accuracy": null,
+      "evaluation_error": "empty_denominator",
+      "wilson95": null
+    },
+    {
+      "attribute": "tilt_deviation_degrees",
+      "group": "<10",
+      "N": 379,
+      "edits": 18,
+      "gt_characters": 2653,
+      "exact": 364,
+      "cer_micro": 0.006784771956275914,
+      "exact_accuracy": 0.9604221635883905,
+      "evaluation_error": null,
+      "wilson95": [
+        0.9357335472663815,
+        0.9758709614904824
+      ]
+    },
+    {
+      "attribute": "tilt_deviation_degrees",
+      "group": "10–20",
+      "N": 91,
+      "edits": 27,
+      "gt_characters": 637,
+      "exact": 77,
+      "cer_micro": 0.0423861852433281,
+      "exact_accuracy": 0.8461538461538461,
+      "evaluation_error": null,
+      "wilson95": [
+        0.7581785928776223,
+        0.9060878659408453
+      ]
+    },
+    {
+      "attribute": "tilt_deviation_degrees",
+      "group": ">=20",
+      "N": 30,
+      "edits": 37,
+      "gt_characters": 210,
+      "exact": 13,
+      "cer_micro": 0.1761904761904762,
+      "exact_accuracy": 0.43333333333333335,
+      "evaluation_error": null,
+      "wilson95": [
+        0.2737748557646652,
+        0.6080269299918639
+      ]
+    },
+    {
+      "attribute": "tilt_deviation_degrees",
+      "group": "unknown",
+      "N": 0,
+      "edits": 0,
+      "gt_characters": 0,
+      "exact": 0,
+      "cer_micro": null,
+      "exact_accuracy": null,
+      "evaluation_error": "empty_denominator",
+      "wilson95": null
+    },
+    {
+      "attribute": "raw_brightness",
+      "group": "<80",
+      "N": 94,
+      "edits": 20,
+      "gt_characters": 658,
+      "exact": 83,
+      "cer_micro": 0.030395136778115502,
+      "exact_accuracy": 0.8829787234042553,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8024979953786057,
+        0.9333863717172325
+      ]
+    },
+    {
+      "attribute": "raw_brightness",
+      "group": "80–160",
+      "N": 340,
+      "edits": 55,
+      "gt_characters": 2380,
+      "exact": 310,
+      "cer_micro": 0.023109243697478993,
+      "exact_accuracy": 0.9117647058823529,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8768335072182915,
+        0.9374952853605404
+      ]
+    },
+    {
+      "attribute": "raw_brightness",
+      "group": ">=160",
+      "N": 66,
+      "edits": 7,
+      "gt_characters": 462,
+      "exact": 61,
+      "cer_micro": 0.015151515151515152,
+      "exact_accuracy": 0.9242424242424242,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8346080497938948,
+        0.9672079624370398
+      ]
+    },
+    {
+      "attribute": "raw_brightness",
+      "group": "unknown",
+      "N": 0,
+      "edits": 0,
+      "gt_characters": 0,
+      "exact": 0,
+      "cer_micro": null,
+      "exact_accuracy": null,
+      "evaluation_error": "empty_denominator",
+      "wilson95": null
+    },
+    {
+      "attribute": "raw_blur",
+      "group": "<50",
+      "N": 319,
+      "edits": 45,
+      "gt_characters": 2233,
+      "exact": 293,
+      "cer_micro": 0.020152261531571878,
+      "exact_accuracy": 0.9184952978056427,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8832572990904008,
+        0.9437740276026545
+      ]
+    },
+    {
+      "attribute": "raw_blur",
+      "group": "50–100",
+      "N": 136,
+      "edits": 28,
+      "gt_characters": 952,
+      "exact": 122,
+      "cer_micro": 0.029411764705882353,
+      "exact_accuracy": 0.8970588235294118,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8346183375297825,
+        0.9376848185641372
+      ]
+    },
+    {
+      "attribute": "raw_blur",
+      "group": ">=100",
+      "N": 45,
+      "edits": 9,
+      "gt_characters": 315,
+      "exact": 39,
+      "cer_micro": 0.02857142857142857,
+      "exact_accuracy": 0.8666666666666667,
+      "evaluation_error": null,
+      "wilson95": [
+        0.7382269817382293,
+        0.9374285125243192
+      ]
+    },
+    {
+      "attribute": "raw_blur",
+      "group": "unknown",
+      "N": 0,
+      "edits": 0,
+      "gt_characters": 0,
+      "exact": 0,
+      "cer_micro": null,
+      "exact_accuracy": null,
+      "evaluation_error": "empty_denominator",
+      "wilson95": null
+    },
+    {
+      "attribute": "province",
+      "group": "皖",
+      "N": 484,
+      "edits": 68,
+      "gt_characters": 3388,
+      "exact": 444,
+      "cer_micro": 0.020070838252656435,
+      "exact_accuracy": 0.9173553719008265,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8894154655860486,
+        0.9387224318706947
+      ]
+    },
+    {
+      "attribute": "province",
+      "group": "浙",
+      "N": 2,
+      "edits": 1,
+      "gt_characters": 14,
+      "exact": 1,
+      "cer_micro": 0.07142857142857142,
+      "exact_accuracy": 0.5,
+      "evaluation_error": null,
+      "wilson95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ]
+    },
+    {
+      "attribute": "province",
+      "group": "苏",
+      "N": 10,
+      "edits": 8,
+      "gt_characters": 70,
+      "exact": 8,
+      "cer_micro": 0.11428571428571428,
+      "exact_accuracy": 0.8,
+      "evaluation_error": null,
+      "wilson95": [
+        0.49016247153664183,
+        0.9433178485456247
+      ]
+    },
+    {
+      "attribute": "province",
+      "group": "闽",
+      "N": 1,
+      "edits": 2,
+      "gt_characters": 7,
+      "exact": 0,
+      "cer_micro": 0.2857142857142857,
+      "exact_accuracy": 0.0,
+      "evaluation_error": null,
+      "wilson95": [
+        0.0,
+        0.7934506856227626
+      ]
+    },
+    {
+      "attribute": "province",
+      "group": "湘",
+      "N": 1,
+      "edits": 1,
+      "gt_characters": 7,
+      "exact": 0,
+      "cer_micro": 0.14285714285714285,
+      "exact_accuracy": 0.0,
+      "evaluation_error": null,
+      "wilson95": [
+        0.0,
+        0.7934506856227626
+      ]
+    },
+    {
+      "attribute": "province",
+      "group": "沪",
+      "N": 2,
+      "edits": 2,
+      "gt_characters": 14,
+      "exact": 1,
+      "cer_micro": 0.14285714285714285,
+      "exact_accuracy": 0.5,
+      "evaluation_error": null,
+      "wilson95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ]
+    },
+    {
+      "attribute": "subset",
+      "group": "ccpd_base",
+      "N": 500,
+      "edits": 82,
+      "gt_characters": 3500,
+      "exact": 454,
+      "cer_micro": 0.023428571428571427,
+      "exact_accuracy": 0.908,
+      "evaluation_error": null,
+      "wilson95": [
+        0.8794612618638256,
+        0.930317276319548
+      ]
+    }
+  ]
+}

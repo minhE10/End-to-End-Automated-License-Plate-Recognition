@@ -1,9 +1,20 @@
 __pycache__/
 *.py[cod]
-.venv/
+.venv*/
+venv/
+env/
 .env
 .env.*
+!.env.example
+!.env.sample
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
 *.egg-info/
 build/
 dist/
@@ -18,7 +29,11 @@ artifacts/**
 !artifacts/README.md
 evaluation/private/**
 reports/runs/**
+# Keep curated JSON/CSV summaries; local console and test-run logs stay off Git.
+reports/w4-d/*.txt
+reports/w4-d/*.xml
 runs/
+outputs/
 *.pt
 *.pth
 *.onnx
@@ -30,3 +45,21 @@ runs/
 *.jpg
 *.jpeg
 *.png
+*.mp4
+*.avi
+*.mov
+*.log
+*.tmp
+*.part
+
+# Local credentials and operating-system files.
+kaggle.json
+.netrc
+_netrc
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.DS_Store
+Thumbs.db
+Desktop.ini
